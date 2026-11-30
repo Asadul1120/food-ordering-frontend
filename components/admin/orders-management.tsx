@@ -19,7 +19,13 @@ import { getErrorMessage } from "@/lib/utils";
 
 import type { AdminOrderQuery } from "@/types/admin.type";
 
-export default function OrdersManagement() {
+type OrdersManagementProps = {
+  allowCancel?: boolean;
+};
+
+export default function OrdersManagement({
+  allowCancel = true,
+}: OrdersManagementProps) {
   // Search, status and pagination
   const [filters, setFilters] = useState<AdminOrderQuery>({
     page: 1,
@@ -209,6 +215,7 @@ export default function OrdersManagement() {
                     <td className="min-w-[250px] px-5 py-4">
                       <OrderActions
                         order={order}
+                        allowCancel={allowCancel}
                         onView={() => setSelectedOrderId(order.id)}
                       />
                     </td>
@@ -265,3 +272,5 @@ export default function OrdersManagement() {
     </>
   );
 }
+
+
