@@ -2,6 +2,7 @@ import type { OrderStatus, AdminOrder } from "@/types/admin.type";
 
 export interface CustomerOrder extends AdminOrder {
   updatedAt: string;
+
   orderItems: {
     id: string;
     productId: string;
@@ -11,13 +12,16 @@ export interface CustomerOrder extends AdminOrder {
     subtotal: string;
   }[];
 }
+
 export interface MyOrdersQuery {
   page: number;
   limit: number;
   orderStatus?: OrderStatus;
 }
+
 export interface MyOrdersResponse {
   orders: CustomerOrder[];
+
   pagination: {
     totalOrders: number;
     currentPage: number;
@@ -25,6 +29,7 @@ export interface MyOrdersResponse {
     limit: number;
   };
 }
+
 export interface ProfilePayload {
   name?: string;
   phone?: string;
@@ -33,6 +38,7 @@ export interface ProfilePayload {
   area?: string | null;
   postalCode?: string | null;
 }
+
 export interface WishlistPayload {
   foodName: string;
   foodDescription: string;
@@ -43,6 +49,7 @@ export interface WishlistPayload {
   customerEmail?: string;
   customerAddress?: string;
 }
+
 export interface Wishlist {
   id: string;
   foodName: string;
@@ -52,12 +59,29 @@ export interface Wishlist {
   adminNote: string | null;
   createdAt: string;
 }
+
 export interface MyWishlistsResponse {
   wishlists: Wishlist[];
+
   pagination: {
     totalWishlists: number;
     currentPage: number;
     totalPages: number;
     limit: number;
   };
+}
+
+// Change password payload
+export interface ChangePasswordPayload {
+  currentPassword: string;
+  newPassword: string;
+  confirmPassword: string;
+}
+
+// Cancel order response
+export interface CancelledOrder {
+  id: string;
+  orderNumber: string;
+  orderStatus: OrderStatus;
+  updatedAt: string;
 }

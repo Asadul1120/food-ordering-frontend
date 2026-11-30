@@ -6,6 +6,9 @@ import { useGetMe } from "@/hooks/auth.hook";
 import type { AuthUser } from "@/types/auth.type";
 import { getErrorMessage } from "@/lib/utils";
 import { useUpdateMyProfile } from "@/hooks/customer.hook";
+import ChangePasswordForm from "@/components/form/change-password-form";
+
+
 const fieldClass =
   "mt-1 w-full rounded-[13px] border border-[#d5ddd8] bg-white px-3 py-3 text-sm outline-none focus:border-[#08613f]";
 function ProfileForm({
@@ -138,23 +141,31 @@ function ProfileForm({
     </form>
   );
 }
+
 export default function CustomerProfile({
   addressOnly = false,
 }: {
   addressOnly?: boolean;
 }) {
   const user = useGetMe().data?.data;
+
   if (!user) return null;
+
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       <h1 className="text-2xl font-bold">
         {addressOnly ? "Addresses" : "Profile"}
       </h1>
+
+      {/* Profile or Address Form */}
       <ProfileForm
         key={`${user.id}-${addressOnly}`}
         user={user}
         addressOnly={addressOnly}
       />
+
+      {/* Change Password - Profile Page Only */}
+      {!addressOnly && <ChangePasswordForm />}
     </div>
   );
 }
