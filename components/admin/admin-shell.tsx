@@ -18,6 +18,7 @@ import {
   Menu,
   X,
   Settings,
+  Wallet,
 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -34,6 +35,11 @@ const adminLinks = [
     href: "/dashboard/admin/orders",
     label: "Manage orders",
     icon: ClipboardList,
+  },
+  {
+    href: "/dashboard/admin/payments",
+    label: "Manage payments",
+    icon: Wallet,
   },
   {
     href: "/dashboard/admin/users",
@@ -207,7 +213,10 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           ADMIN WORKSPACE
         </p>
 
-        <nav aria-label="Admin navigation" className="mt-10 space-y-2">
+        <nav
+          aria-label="Admin navigation"
+          className="mt-10 min-h-0 flex-1 space-y-2 overflow-y-auto"
+        >
           {adminLinks.map((item) => {
             const Icon = item.icon;
             const active = isActiveRoute(item.href);
