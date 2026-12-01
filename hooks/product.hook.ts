@@ -8,18 +8,24 @@ import {
 
 import type { ProductQuery } from "@/types/product.type";
 
+
+
 // All products
-export const useProducts = (query: ProductQuery) => {
+export const useProducts = (
+  query: ProductQuery,
+  enabled = true,
+) => {
   return useQuery({
     queryKey: ["products", query],
 
     queryFn: ({ signal }) => getProducts(query, signal),
 
+    enabled,
+
     staleTime: 30 * 1000,
     retry: 1,
   });
 };
-
 // Featured products
 export const useFeaturedProducts = () => {
   return useQuery({

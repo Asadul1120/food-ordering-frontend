@@ -50,7 +50,7 @@ const Hero = () => {
 
   return (
     <>
-      <section className="overflow-hidden bg-gradient-to-br  from-[#eef8f2] via-[#edf7f1] to-[#f1f4d9]">
+      <section className="overflow-hidden bg-gradient-to-br pt-[60px] md:pt-0 from-[#eef8f2] via-[#edf7f1] to-[#f1f4d9]">
         <div className="mx-auto grid max-w-[1155px] items-center gap-12 px-5 py-14 lg:grid-cols-2 lg:gap-16 lg:py-[62px]">
           {/* Left Content */}
           <div>

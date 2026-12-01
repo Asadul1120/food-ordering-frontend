@@ -59,7 +59,7 @@ function RelatedProducts({ product }: { product: Product }) {
   };
 
   return (
-    <section className="mt-14 max-w-[850px]">
+    <section className="mt-14 max-w-[850px] ">
       <h2 className="mb-5 text-[24px] font-bold text-[#052b24] sm:text-[26px]">
         You may also like
       </h2>

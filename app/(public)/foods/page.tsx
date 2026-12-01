@@ -1,7 +1,9 @@
+
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { Suspense, useState } from "react";
+import { useRouter, useSearchParams } from "next/navigation";
 
 import FoodCard from "@/components/foods/food-card";
 import FoodPriceForm from "@/components/form/food-price-form";
@@ -13,7 +15,7 @@ import { useProducts } from "@/hooks/product.hook";
 import { getErrorMessage } from "@/lib/utils";
 
 import type { PriceFilters, ProductQuery } from "@/types/product.type";
-import FoodCategoryNav from "@/components/share/FoodCategoryNav";
+
 
 const sortOptions: {
   value: string;
@@ -47,60 +49,136 @@ const sortOptions: {
   },
 ];
 
-export default function FoodsPage() {
-  const [categoryId, setCategoryId] = useState("");
+
+// Main Foods Content
+function FoodsPageContent() {
+  const router = useRouter();
+
+  // Get URL parameters
+  const searchParams = useSearchParams();
+
+  // Search keyword directly from URL
+  const search = (searchParams.get("q") ?? "").trim();
+
+  // Selected category directly from URL
+  const categoryId = searchParams.get("categoryId") ?? "";
+
+
+  // Local states
   const [sort, setSort] = useState("newest");
   const [page, setPage] = useState(1);
   const [prices, setPrices] = useState<PriceFilters>({});
 
-  const selectedSort = sortOptions.find((option) => option.value === sort)!;
 
+  const selectedSort = sortOptions.find(
+    (option) => option.value === sort,
+  )!;
+
+
+  // Get categories
   const categoriesQuery = useCategories();
 
+  const categories = categoriesQuery.data?.data ?? [];
+
+
+  // Find selected category
+  const selectedCategory = categories.find(
+    (category) => category.id === categoryId,
+  );
+
+
+  // Dynamic page heading
+  const pageTitle = search
+    ? `Search results for "${search}"`
+    : selectedCategory?.name ?? "Our Menu";
+
+
+  // Get products from backend
   const productsQuery = useProducts({
     page,
     limit: 8,
+
+    // Search keyword
+    search: search || undefined,
+
+    // Selected category
     categoryId: categoryId || undefined,
+
+    // Price filters
     ...prices,
+
+    // Sorting
     sortBy: selectedSort.sortBy,
     sortOrder: selectedSort.sortOrder,
   });
 
-  const categories = categoriesQuery.data?.data ?? [];
+
   const products = productsQuery.data?.data?.products ?? [];
+
   const pagination = productsQuery.data?.data?.pagination;
 
   const total = pagination?.totalProducts ?? 0;
+
 
   const firstItem =
     products.length && pagination
       ? (pagination.currentPage - 1) * pagination.limit + 1
       : 0;
 
-  const lastItem = products.length ? firstItem + products.length - 1 : 0;
+  const lastItem = products.length
+    ? firstItem + products.length - 1
+    : 0;
 
+
+  // Change category and clear previous search
   const selectCategory = (id: string) => {
-    setCategoryId(id);
+
+    // Reset pagination
     setPage(1);
+
+    // Reset previous price filters
+    setPrices({});
+
+    // Get existing URL parameters
+    const params = new URLSearchParams(searchParams.toString());
+
+    // Remove old search keyword
+    params.delete("q");
+
+    // Update category ID
+    if (id) {
+      params.set("categoryId", id);
+    } else {
+      params.delete("categoryId");
+    }
+
+    // Generate new URL
+    const queryString = params.toString();
+
+    const newUrl = queryString
+      ? `/foods?${queryString}`
+      : "/foods";
+
+    // Navigate to the selected category
+    router.push(newUrl, { scroll: false });
   };
 
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const selectedCategory = params.get("categoryId") ?? "";
-
-    setCategoryId(selectedCategory);
-    setPage(1);
-  }, []);
 
   return (
     <div className="min-h-screen bg-[#faf7f0] text-[#052b24]">
-      {/* Menu navigation */}
+
+
+      {/* Category Navigation */}
       <nav
         aria-label="Food categories"
         className="border-b border-[#dce8e0] bg-white lg:sticky lg:top-[111px] lg:z-40"
       >
+
         <div className="mx-auto flex min-h-[45px] max-w-[1210px] items-center justify-between gap-6 px-4">
+
           <div className="flex min-w-0 items-center gap-7 overflow-x-auto whitespace-nowrap py-2 text-[14px]">
+
+            {/* Full Menu */}
             <button
               type="button"
               onClick={() => selectCategory("")}
@@ -109,50 +187,129 @@ export default function FoodsPage() {
               Full Menu
             </button>
 
+
+            {/* Dynamic Categories */}
             {categories.map((category) => (
               <button
                 type="button"
                 key={category.id}
                 onClick={() => selectCategory(category.id)}
-                className={categoryId === category.id ? "font-semibold" : ""}
+                className={
+                  categoryId === category.id
+                    ? "font-semibold text-[#08613f]"
+                    : ""
+                }
               >
                 {category.name}
               </button>
             ))}
+
           </div>
+
 
           <div className="hidden shrink-0 items-center gap-6 text-[14px] md:flex">
-            <Link href="/track-order">Track Order</Link>
-            <Link href="/contact">Contact</Link>
+
+            <Link href="/track-order">
+              Track Order
+            </Link>
+
+            <Link href="/contact">
+              Contact
+            </Link>
+
           </div>
+
         </div>
+
       </nav>
 
-      {/* Page heading */}
+
+
+      {/* Page Heading */}
       <section className="border-b border-[#dce8e0] bg-[#edf7f1]">
+
         <div className="mx-auto max-w-[1248px] px-4 py-[18px]">
+
+          {/* Dynamic Breadcrumb */}
           <p className="text-[13px] text-[#73817b]">
-            <Link href="/">Home</Link>
+
+            <Link href="/" className="hover:text-[#08613f]">
+              Home
+            </Link>
+
             <span className="px-2">/</span>
-            Menu
+
+            <Link href="/foods" className="hover:text-[#08613f]">
+              Menu
+            </Link>
+
+
+            {/* Category Name in Breadcrumb */}
+            {!search && selectedCategory && (
+              <>
+                <span className="px-2">/</span>
+
+                <span>
+                  {selectedCategory.name}
+                </span>
+              </>
+            )}
+
           </p>
 
-          <h1 className="mt-1 text-[28px] font-bold leading-9">Our Menu</h1>
 
-          <p className="mt-1 text-[14px] text-[#73817b]" aria-live="polite">
+          {/* Dynamic Title */}
+          <h1 className="mt-1 text-[28px] font-bold leading-9">
+
+            {pageTitle}
+
+          </h1>
+
+
+          {/* Product Count */}
+          <p
+            className="mt-1 text-[14px] text-[#73817b]"
+            aria-live="polite"
+          >
+
             {productsQuery.isPending
               ? "Loading items..."
               : productsQuery.isError
                 ? "Items unavailable"
-                : `${total} items`}
+                : `${total} ${total === 1 ? "item" : "items"}`}
+
           </p>
+
         </div>
+
       </section>
 
+
+
+      {/* Main Content */}
       <div className="mx-auto max-w-[1248px] px-4 pb-28 pt-8">
-        {/* Category filters */}
+
+
+        {/* Category Filter Buttons */}
         <div className="flex flex-wrap gap-2">
-          {[{ id: "", name: "All" }, ...categories].map((category) => (
+
+          {/* All Categories */}
+          <button
+            type="button"
+            onClick={() => selectCategory("")}
+            aria-pressed={!categoryId}
+            className={`min-h-[38px] rounded-full border px-4 text-[14px] transition ${
+              !categoryId
+                ? "border-[#08613f] bg-[#08613f] font-semibold text-white"
+                : "border-[#d5ddd8] bg-white hover:border-[#08613f]"
+            }`}
+          >
+            All
+          </button>
+
+
+          {/* Category Buttons */}
+          {categories.map((category) => (
             <button
               key={category.id}
               type="button"
@@ -167,11 +324,17 @@ export default function FoodsPage() {
               {category.name}
             </button>
           ))}
+
         </div>
 
+
+
+        {/* Category Error */}
         {categoriesQuery.isError && (
           <p role="alert" className="mt-3 text-sm text-red-600">
+
             Categories could not be loaded.{" "}
+
             <button
               type="button"
               onClick={() => void categoriesQuery.refetch()}
@@ -179,21 +342,36 @@ export default function FoodsPage() {
             >
               Try again
             </button>
+
           </p>
         )}
 
-        {/* Result count and sorting */}
+
+
+        {/* Result Count and Sorting */}
         <div className="mb-6 mt-7 flex flex-wrap items-center justify-between gap-4">
-          <p className="text-[14px] text-[#73817b]" aria-live="polite">
+
+          <p
+            className="text-[14px] text-[#73817b]"
+            aria-live="polite"
+          >
+
             {productsQuery.isPending
               ? "Loading foods..."
               : productsQuery.isError
                 ? "Could not load foods"
                 : `Showing ${firstItem}–${lastItem} of ${total}`}
+
           </p>
 
+
+          {/* Sorting */}
           <div className="flex items-center gap-2 text-[14px]">
-            <label htmlFor="food-sort" className="text-[#73817b]">
+
+            <label
+              htmlFor="food-sort"
+              className="text-[#73817b]"
+            >
               Sort by
             </label>
 
@@ -205,43 +383,73 @@ export default function FoodsPage() {
                 setPage(1);
               }}
             />
+
           </div>
+
         </div>
 
+
+
+        {/* Product Layout */}
         <div className="grid items-start gap-8 lg:grid-cols-[250px_minmax(0,1fr)]">
-          {/* Price sidebar */}
+
+
+          {/* Price Sidebar */}
           <aside className="rounded-[18px] border border-[#edf0ec] bg-white p-5 shadow-[0_1px_3px_rgba(15,45,30,0.12)]">
-            <h2 className="mb-2 text-[14px] font-semibold">Price (৳)</h2>
+
+            <h2 className="mb-2 text-[14px] font-semibold">
+              Price (৳)
+            </h2>
 
             <FoodPriceForm
+              key={`${categoryId}-${search}`}
               onApply={(filters) => {
                 setPrices(filters);
                 setPage(1);
               }}
             />
+
           </aside>
 
-          {/* Foods */}
-          <section aria-label="Foods" aria-busy={productsQuery.isFetching}>
+
+
+          {/* Food Products */}
+          <section
+            aria-label="Foods"
+            aria-busy={productsQuery.isFetching}
+          >
+
+            {/* Loading */}
             {productsQuery.isPending ? (
+
               <div className="grid grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-4">
+
                 {Array.from({ length: 8 }, (_, index) => (
                   <div
                     key={index}
                     className="h-[330px] animate-pulse rounded-[18px] bg-white p-3"
                   >
                     <div className="aspect-[4/3] rounded-[13px] bg-[#e9eee9]" />
+
                     <div className="mt-4 h-4 rounded bg-[#e9eee9]" />
+
                     <div className="mt-2 h-4 w-1/2 rounded bg-[#e9eee9]" />
                   </div>
                 ))}
+
               </div>
+
             ) : productsQuery.isError ? (
+
+              /* Error */
               <div
                 role="alert"
                 className="rounded-[18px] bg-white p-8 text-center"
               >
-                <p>{getErrorMessage(productsQuery.error)}</p>
+
+                <p>
+                  {getErrorMessage(productsQuery.error)}
+                </p>
 
                 <button
                   type="button"
@@ -250,28 +458,57 @@ export default function FoodsPage() {
                 >
                   Try again
                 </button>
+
               </div>
+
             ) : products.length === 0 ? (
-              <p className="rounded-[18px] bg-white p-8 text-center text-sm text-[#73817b]">
-                No foods found. Try another category or price range.
-              </p>
-            ) : (
-              <div className="grid grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-4">
-                {products.map((product) => (
-                  <FoodCard key={product.id} product={product} />
-                ))}
+
+              /* No Products */
+              <div className="rounded-[18px] bg-white p-8 text-center">
+
+                <h2 className="text-lg font-semibold">
+                  {search ? "No foods found!" : "No products available"}
+                </h2>
+
+                <p className="mt-2 text-sm text-[#73817b]">
+
+                  {search
+                    ? `We couldn't find any food matching "${search}".`
+                    : "No foods found in this category."}
+
+                </p>
+
               </div>
+
+            ) : (
+
+              /* Product Grid */
+              <div className="grid grid-cols-2 gap-5 md:grid-cols-3 xl:grid-cols-4">
+
+                {products.map((product) => (
+                  <FoodCard
+                    key={product.id}
+                    product={product}
+                  />
+                ))}
+
+              </div>
+
             )}
 
-            {/* Pagination: একাধিক page থাকলেই দেখাবে */}
+
+
+            {/* Pagination */}
             {pagination &&
               pagination.totalPages > 1 &&
               !productsQuery.isError && (
+
                 <div className="mt-8 flex items-center justify-center gap-4 text-sm">
+
                   <button
                     type="button"
                     disabled={page <= 1}
-                    onClick={() => setPage(page - 1)}
+                    onClick={() => setPage((previous) => previous - 1)}
                     className="rounded-full border border-[#d5ddd8] bg-white px-4 py-2 disabled:opacity-40"
                   >
                     Previous
@@ -284,16 +521,38 @@ export default function FoodsPage() {
                   <button
                     type="button"
                     disabled={page >= pagination.totalPages}
-                    onClick={() => setPage(page + 1)}
+                    onClick={() => setPage((previous) => previous + 1)}
                     className="rounded-full border border-[#d5ddd8] bg-white px-4 py-2 disabled:opacity-40"
                   >
                     Next
                   </button>
+
                 </div>
+
               )}
+
           </section>
+
         </div>
+
       </div>
+
     </div>
+  );
+}
+
+
+// Main Page with Suspense
+export default function FoodsPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-[500px] bg-[#faf7f0] p-10 text-center">
+          Loading menu...
+        </div>
+      }
+    >
+      <FoodsPageContent />
+    </Suspense>
   );
 }

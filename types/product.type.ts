@@ -39,3 +39,14 @@ export interface ProductList {
 }
 
 export type PriceFilters = Pick<ProductQuery, "minPrice" | "maxPrice">;
+
+export interface ProductQuery {
+  page: number;
+  limit: number;
+  search?: string;
+  categoryId?: string;
+  minPrice?: number;
+  maxPrice?: number;
+  sortBy: "createdAt" | "price" | "name";
+  sortOrder: "asc" | "desc";
+}
