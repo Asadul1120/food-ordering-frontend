@@ -13,8 +13,29 @@ import { getErrorMessage } from "@/lib/utils";
 const fields = [
   { name: "name", label: "Restaurant name", max: 100 },
   { name: "tagline", label: "Tagline", max: 120 },
+
   { name: "phone", label: "Phone (+880…)", max: 16, type: "tel" },
-  { name: "whatsappNumber", label: "WhatsApp (+880…)", max: 16, type: "tel" },
+  {
+    name: "whatsappNumber",
+    label: "WhatsApp (+880…)",
+    max: 16,
+    type: "tel",
+  },
+
+  // New email fields
+  {
+    name: "supportEmail",
+    label: "Support email",
+    max: 254,
+    type: "email",
+  },
+  {
+    name: "email",
+    label: "General email",
+    max: 254,
+    type: "email",
+  },
+
   { name: "address", label: "Address", max: 300 },
   { name: "deliveryArea", label: "Delivery area", max: 250 },
   { name: "googleMapsUrl", label: "Google Maps link", max: 500, type: "url" },

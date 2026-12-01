@@ -1,3 +1,5 @@
+
+
 export interface RestaurantHour {
   dayOfWeek: number;
   isClosed: boolean;
@@ -12,6 +14,11 @@ export interface RestaurantSetting {
   logoUrl: string | null;
   phone: string | null;
   whatsappNumber: string | null;
+
+  // Email addresses
+  supportEmail: string | null;
+  email: string | null;
+
   address: string | null;
   deliveryArea: string | null;
   googleMapsUrl: string | null;

@@ -38,8 +38,8 @@ const staffLinks = [
     icon: Package,
   },
   {
-    href: "/foods",
-    label: "View menu",
+    href: "/",
+    label: "View website",
     icon: ExternalLink,
   },
 ];

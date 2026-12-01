@@ -699,6 +699,7 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
                   </Link>
                 ))
               )}
+               
             </div>
           </section>
 
@@ -708,6 +709,15 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
             </h2>
 
             <div className="grid grid-cols-2 gap-2">
+                 <Link
+                href="/pre-order"
+                onClick={onClose}
+                className="flex min-h-[55px] items-center gap-2 rounded-[18px] border border-[#edf0ec] bg-white px-3 shadow-sm"
+              >
+                <Truck size={21} className="shrink-0 text-[#08613f]" />
+                <span className="text-[14px] font-medium">Pre-Order</span>
+              </Link>
+              
               <Link
                 href="/track-order"
                 onClick={onClose}
@@ -749,10 +759,10 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
 
         {/* Bottom Actions */}
         <div className="shrink-0 border-t border-[#edf0ec] bg-white px-4 pb-[max(18px,env(safe-area-inset-bottom))] pt-4">
-          <div className="flex h-[46px] items-center justify-center gap-2 rounded-full border border-[#d5e8dd] bg-[#edf7f1] text-[14px] font-medium text-[#052b24]">
+          {/* <div className="flex h-[46px] items-center justify-center gap-2 rounded-full border border-[#d5e8dd] bg-[#edf7f1] text-[14px] font-medium text-[#052b24]">
             <Smartphone size={17} />
             Install the Freshlya app
-          </div>
+          </div> */}
 
           <div className="mt-3 grid grid-cols-2 gap-2">
             {setting?.phone && (

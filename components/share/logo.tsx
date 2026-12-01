@@ -26,9 +26,7 @@ export default function Logo() {
         <span className="font-serif text-2xl font-bold text-white">{name}</span>
       )}
 
-      {setting?.tagline && (
-        <span className="mt-1 text-xs text-yellow-400">{setting.tagline}</span>
-      )}
+     
     </Link>
   );
 }

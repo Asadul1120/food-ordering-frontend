@@ -598,7 +598,7 @@ const Footer = () => {
             </li>
 
             <li>
-              <Link href="#restaurant-contact" className={footerLinkClass}>
+              <Link href="/contact" className={footerLinkClass}>
                 Contact Us
               </Link>
             </li>
