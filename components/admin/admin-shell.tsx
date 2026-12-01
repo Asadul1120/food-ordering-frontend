@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -72,8 +73,8 @@ const adminLinks = [
     icon: Settings,
   },
   {
-    href: "/foods",
-    label: "View menu",
+    href: "/",
+    label: "View Website",
     icon: ExternalLink,
   },
 ] as const;
@@ -151,7 +152,9 @@ export default function AdminShell({ children }: { children: ReactNode }) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#faf7f0] p-6 text-[#052b24]">
         <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-sm">
-          <h1 className="text-xl font-bold">Unable to verify your session</h1>
+          <h1 className="text-xl font-bold">
+            Unable to verify your session
+          </h1>
 
           <p className="mt-3 text-sm text-gray-500">
             Sign in with an admin account, or retry if your connection was
@@ -185,7 +188,9 @@ export default function AdminShell({ children }: { children: ReactNode }) {
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#faf7f0] p-6 text-[#052b24]">
         <ShieldCheck size={36} />
 
-        <h1 className="text-2xl font-bold">Admin access required</h1>
+        <h1 className="text-2xl font-bold">
+          Admin access required
+        </h1>
 
         <Link
           href="/"
@@ -213,9 +218,10 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           ADMIN WORKSPACE
         </p>
 
+        {/* Desktop Navigation - Hidden Scrollbar */}
         <nav
           aria-label="Admin navigation"
-          className="mt-10 min-h-0 flex-1 space-y-2 overflow-y-auto"
+          className="mt-4 min-h-0 flex-1 space-y-2 overflow-y-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
         >
           {adminLinks.map((item) => {
             const Icon = item.icon;
@@ -240,9 +246,13 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         </nav>
 
         <div className="mt-auto border-t border-white/10 pt-5">
-          <p className="truncate text-sm font-semibold">{user.name}</p>
+          <p className="truncate text-sm font-semibold">
+            {user.name}
+          </p>
 
-          <p className="mt-1 truncate text-xs text-white/50">{user.email}</p>
+          <p className="mt-1 truncate text-xs text-white/50">
+            {user.email}
+          </p>
         </div>
       </aside>
 
@@ -299,8 +309,8 @@ export default function AdminShell({ children }: { children: ReactNode }) {
           </button>
         </div>
 
-        {/* Navigation */}
-        <div className="flex-1 overflow-y-auto px-3 py-5">
+        {/* Mobile Navigation - Hidden Scrollbar */}
+        <div className="min-h-0 flex-1 overflow-y-auto px-3 py-5 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <p className="mb-3 px-4 text-xs font-semibold uppercase tracking-[1.5px] text-white/50">
             Menu
           </p>
@@ -336,7 +346,9 @@ export default function AdminShell({ children }: { children: ReactNode }) {
             {user.name}
           </p>
 
-          <p className="mt-1 truncate text-xs text-white/50">{user.email}</p>
+          <p className="mt-1 truncate text-xs text-white/50">
+            {user.email}
+          </p>
 
           <button
             type="button"
@@ -382,9 +394,13 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         <header className="hidden border-b border-[#e4ebe5] bg-white px-8 py-4 lg:block">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-xs text-[#73817b]">Side Kitchen Café</p>
+              <p className="text-xs text-[#73817b]">
+                Side Kitchen Café
+              </p>
 
-              <p className="mt-1 text-base font-semibold">Admin dashboard</p>
+              <p className="mt-1 text-base font-semibold">
+                Admin dashboard
+              </p>
             </div>
 
             <div className="flex items-center gap-4">
@@ -407,7 +423,9 @@ export default function AdminShell({ children }: { children: ReactNode }) {
         </header>
 
         {/* PAGE CONTENT - UNCHANGED */}
-        <main className="mx-auto max-w-[1500px] p-4 sm:p-8">{children}</main>
+        <main className="mx-auto max-w-[1500px] p-4 sm:p-8">
+          {children}
+        </main>
       </div>
     </div>
   );

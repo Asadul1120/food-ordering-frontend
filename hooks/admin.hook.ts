@@ -6,6 +6,7 @@ import {
 
 import {
   cancelAdminOrder,
+  deleteAdminOrder,
   getAdminOrder,
   getAdminOrders,
   getAdminSummary,
@@ -13,6 +14,7 @@ import {
 } from "@/api/admin.api";
 
 import type { AdminOrderQuery } from "@/types/admin.type";
+import { getErrorMessage } from "@/lib/utils";
 
 export const useAdminSummary = () => {
   return useQuery({
@@ -79,8 +81,71 @@ export const useAdminOrderActions = () => {
     onSettled: refreshOrders,
   });
 
+  const deleteOrder = useMutation({
+    mutationFn: deleteAdminOrder,
+    onSettled: refreshOrders,
+  });
+
   return {
     updateStatus,
     cancelOrder,
+    deleteOrder,
   };
+};
+
+
+// Delete single or multiple orders
+export const useDeleteAdminOrders = () => {
+  const queryClient = useQueryClient();
+
+  return useMutation({
+    mutationFn: async (orderIds: string[]) => {
+      const deletedIds: string[] = [];
+
+      const failedOrders: {
+        id: string;
+        message: string;
+      }[] = [];
+
+      // Delete selected orders one by one
+      for (const id of orderIds) {
+        try {
+          await deleteAdminOrder(id);
+
+          deletedIds.push(id);
+        } catch (error) {
+          failedOrders.push({
+            id,
+            message: getErrorMessage(error),
+          });
+        }
+      }
+
+      return {
+        deletedIds,
+        failedOrders,
+      };
+    },
+
+    // Refresh orders after deletion
+    onSettled: async () => {
+      await Promise.all([
+        queryClient.invalidateQueries({
+          queryKey: ["admin"],
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: ["orders"],
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: ["customer-orders"],
+        }),
+
+        queryClient.invalidateQueries({
+          queryKey: ["order-tracking"],
+        }),
+      ]);
+    },
+  });
 };

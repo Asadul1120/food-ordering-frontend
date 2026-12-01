@@ -139,3 +139,15 @@ export const cancelAdminOrder = (id: string) => {
     },
   );
 };
+
+
+// Delete order
+export const deleteAdminOrder = (id: string) => {
+  return apiClient<ApiResponse>(
+    `/api/v1/orders/${encodeURIComponent(id)}`,
+    {
+      method: "DELETE",
+    },
+  );
+};
+

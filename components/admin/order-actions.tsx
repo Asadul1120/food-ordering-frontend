@@ -1,113 +1,7 @@
-// "use client";
-
-// import { toast } from "sonner";
-
-// import { useAdminOrderActions } from "@/hooks/admin.hook";
-
-// import { nextOrderStatus, statusLabels } from "@/lib/admin";
-
-// import { getErrorMessage } from "@/lib/utils";
-
-// import type { AdminOrder } from "@/types/admin.type";
-
-// type OrderActionsProps = {
-//   order: AdminOrder;
-//   onView: () => void;
-//   allowCancel?: boolean;
-// };
-
-// export default function OrderActions({
-//   order,
-//   onView,
-//   allowCancel = true,
-// }: OrderActionsProps) {
-//   const { updateStatus, cancelOrder } = useAdminOrderActions();
-
-//   const nextStatus = nextOrderStatus[order.orderStatus];
-
-//   const isBusy = updateStatus.isPending || cancelOrder.isPending;
-
-//   // Show cancellation only when allowed
-//   const canCancel =
-//     allowCancel &&
-//     ["PENDING", "CONFIRMED", "PREPARING", "READY"].includes(
-//       order.orderStatus,
-//     ) &&
-//     !order.payments.some((payment) => payment.paymentStatus === "PAID");
-
-//   // Update order status
-//   const handleUpdate = async () => {
-//     if (!nextStatus) return;
-
-//     try {
-//       const response = await updateStatus.mutateAsync({
-//         id: order.id,
-//         orderStatus: nextStatus,
-//       });
-
-//       toast.success(response.message);
-//     } catch (error) {
-//       toast.error(getErrorMessage(error));
-//     }
-//   };
-
-//   // Cancel order
-//   const handleCancel = async () => {
-//     if (!canCancel) return;
-
-//     const confirmed = window.confirm(`Cancel order ${order.orderNumber}?`);
-
-//     if (!confirmed) return;
-
-//     try {
-//       const response = await cancelOrder.mutateAsync(order.id);
-
-//       toast.success(response.message);
-//     } catch (error) {
-//       toast.error(getErrorMessage(error));
-//     }
-//   };
-
-//   return (
-//     <div className="flex flex-wrap items-center gap-2">
-//       <button
-//         type="button"
-//         onClick={onView}
-//         className="rounded-full border border-[#d5ddd8] px-3 py-1.5 text-xs"
-//       >
-//         Details
-//       </button>
-
-//       {nextStatus && (
-//         <button
-//           type="button"
-//           disabled={isBusy}
-//           onClick={handleUpdate}
-//           className="rounded-full bg-[#08613f] px-3 py-1.5 text-xs text-white disabled:opacity-50"
-//         >
-//           {updateStatus.isPending
-//             ? "Updating..."
-//             : `Mark ${statusLabels[nextStatus]}`}
-//         </button>
-//       )}
-
-//       {canCancel && (
-//         <button
-//           type="button"
-//           disabled={isBusy}
-//           onClick={handleCancel}
-//           className="rounded-full bg-red-50 px-3 py-1.5 text-xs text-red-600 disabled:opacity-50"
-//         >
-//           {cancelOrder.isPending ? "Cancelling..." : "Cancel"}
-//         </button>
-//       )}
-//     </div>
-//   );
-// }
-
 "use client";
 
 import { toast } from "sonner";
+import { Trash2 } from "lucide-react";
 
 import { useGetMe } from "@/hooks/auth.hook";
 import { useAdminOrderActions } from "@/hooks/admin.hook";
@@ -121,13 +15,17 @@ import type { AdminOrder } from "@/types/admin.type";
 type OrderActionsProps = {
   order: AdminOrder;
   onView: () => void;
+  onDelete: () => void;
   allowCancel?: boolean;
+  isDeleting?: boolean;
 };
 
 export default function OrderActions({
   order,
   onView,
+  onDelete,
   allowCancel = true,
+  isDeleting = false,
 }: OrderActionsProps) {
   // Get current user
   const userQuery = useGetMe();
@@ -141,13 +39,17 @@ export default function OrderActions({
   const canManageOrders = isAdmin || isStaff;
 
   // Existing order action hooks
-  const { updateStatus, cancelOrder } = useAdminOrderActions();
+  const { updateStatus, cancelOrder } =
+    useAdminOrderActions();
 
   // Get next order status
   const nextStatus = nextOrderStatus[order.orderStatus];
 
   // Check mutation loading
-  const isBusy = updateStatus.isPending || cancelOrder.isPending;
+  const isBusy =
+    updateStatus.isPending ||
+    cancelOrder.isPending ||
+    isDeleting;
 
   // Check successful payment
   const hasPaidPayment = order.payments.some(
@@ -162,7 +64,8 @@ export default function OrderActions({
   // Check pending bKash payment
   const hasPendingBkash = order.payments.some(
     (payment) =>
-      payment.paymentMethod === "BKASH" && payment.paymentStatus === "PENDING",
+      payment.paymentMethod === "BKASH" &&
+      payment.paymentStatus === "PENDING",
   );
 
   // Check if all bKash attempts failed
@@ -170,7 +73,8 @@ export default function OrderActions({
     order.payments.length > 0 &&
     order.payments.every(
       (payment) =>
-        payment.paymentMethod === "BKASH" && payment.paymentStatus === "FAILED",
+        payment.paymentMethod === "BKASH" &&
+        payment.paymentStatus === "FAILED",
     );
 
   // Check payment before confirming order
@@ -181,9 +85,13 @@ export default function OrderActions({
     !(isAdmin && hasPendingBkash) &&
     !allBkashFailed;
 
-  // Only admin can confirm delivery for pending bKash payment
+  // Only admin can confirm delivery
+  // for pending bKash payment
   const requiresAdminDelivery =
-    isStaff && nextStatus === "DELIVERED" && hasPendingBkash && !hasPaidPayment;
+    isStaff &&
+    nextStatus === "DELIVERED" &&
+    hasPendingBkash &&
+    !hasPaidPayment;
 
   // Check whether order status can be updated
   const canUpdateStatus =
@@ -200,6 +108,11 @@ export default function OrderActions({
       order.orderStatus,
     ) &&
     !hasPaidPayment;
+
+  // Check delete permission
+  const canDelete =
+    isAdmin ||
+    (isStaff && order.orderStatus === "CANCELLED");
 
   // Update order status
   const handleUpdate = async () => {
@@ -221,12 +134,16 @@ export default function OrderActions({
   const handleCancel = async () => {
     if (!canCancel || isBusy) return;
 
-    const confirmed = window.confirm(`Cancel order ${order.orderNumber}?`);
+    const confirmed = window.confirm(
+      `Cancel order ${order.orderNumber}?`,
+    );
 
     if (!confirmed) return;
 
     try {
-      const response = await cancelOrder.mutateAsync(order.id);
+      const response = await cancelOrder.mutateAsync(
+        order.id,
+      );
 
       toast.success(response.message);
     } catch (error) {
@@ -281,7 +198,24 @@ export default function OrderActions({
           onClick={handleCancel}
           className="rounded-full bg-red-50 px-3 py-1.5 text-xs text-red-600 disabled:opacity-50"
         >
-          {cancelOrder.isPending ? "Cancelling..." : "Cancel"}
+          {cancelOrder.isPending
+            ? "Cancelling..."
+            : "Cancel"}
+        </button>
+      )}
+
+      {/* Delete Order */}
+      {canDelete && (
+        <button
+          type="button"
+          disabled={isBusy}
+          onClick={onDelete}
+          title="Delete order"
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-red-100 bg-red-50 px-3 py-1.5 text-xs font-medium text-red-600 transition hover:border-red-600 hover:bg-red-600 hover:text-white disabled:opacity-50"
+        >
+          <Trash2 size={13} />
+
+          Delete
         </button>
       )}
     </div>
