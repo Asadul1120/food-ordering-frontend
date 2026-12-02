@@ -199,7 +199,7 @@ export default function ContactPage() {
       <FoodCategoryNav />
 
       {/* Contact Page Heading */}
-      <section className="border-b border-[#dce8e0] bg-[#edf7f1]">
+      <section className="border-b border-[#dce8e0] bg-[#edf7f1] pt-[60px] md:pt-0">
         <div className="mx-auto flex h-[99px] max-w-[1166px] flex-col justify-center px-4 lg:px-0">
           <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-[#052b24]">
             Contact Us

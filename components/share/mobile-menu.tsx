@@ -728,7 +728,7 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
               </Link>
 
               <Link
-                href="#restaurant-contact"
+                href="/contact"
                 onClick={onClose}
                 className="flex min-h-[55px] items-center gap-2 rounded-[18px] border border-[#edf0ec] bg-white px-3 shadow-sm"
               >

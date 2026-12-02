@@ -13,7 +13,7 @@ export default function TrackOrderPage() {
          <FoodCategoryNav />
 
       {/* Page Heading */}
-      <section className="border-b border-[#dce8e0] bg-[#edf7f1]">
+      <section className="border-b border-[#dce8e0] bg-[#edf7f1] pt-[60px] md:pt-0">
         <div className="mx-auto flex h-[99px] max-w-[1210px] flex-col justify-center px-4">
           <h1 className="text-[28px] font-bold leading-[34px] tracking-tight text-[#052b24]">
             Track Your Order

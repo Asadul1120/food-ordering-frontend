@@ -5,8 +5,8 @@ export type PaymentStatus = "PENDING" | "PAID" | "FAILED" | "REFUNDED";
 export interface VerifyPaymentPayload {
   paymentID: string;
   status: BkashCallbackStatus;
+  guestToken?: string | null;
 }
-
 export interface VerifiedPayment {
   paymentStatus: PaymentStatus;
   alreadyVerified?: boolean;

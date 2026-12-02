@@ -53,7 +53,7 @@ export default function CartPage() {
       </nav>
 
       {/* Cart Heading */}
-      <section className="border-b border-[#dce8e0] bg-[#edf7f1]">
+      <section className="border-b border-[#dce8e0] bg-[#edf7f1] pt-[60px] md:pt-0">
         <div className="mx-auto max-w-[1248px] px-4 py-[18px]">
           <h1 className="text-[30px] font-bold leading-[38px] tracking-tight text-[#052b24]">
             Your Cart

@@ -138,6 +138,7 @@ function CallbackContent() {
         const response = await verifyMutation.mutateAsync({
           paymentID,
           status: callbackStatus,
+          guestToken: savedOrder?.guestToken,
         });
 
         const payment: VerifiedPayment | undefined = response.data;
