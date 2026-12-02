@@ -421,7 +421,6 @@
 //   );
 // }
 
-
 "use client";
 
 import { useEffect, useRef } from "react";
@@ -442,6 +441,7 @@ import {
   LayoutDashboard,
   Utensils,
   X,
+  CalendarDays,
 } from "lucide-react";
 
 import { toast } from "sonner";
@@ -699,7 +699,6 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
                   </Link>
                 ))
               )}
-               
             </div>
           </section>
 
@@ -709,15 +708,18 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
             </h2>
 
             <div className="grid grid-cols-2 gap-2">
-                 <Link
-                href="/pre-order"
+              <Link
+                href="/pre-orders"
                 onClick={onClose}
-                className="flex min-h-[55px] items-center gap-2 rounded-[18px] border border-[#edf0ec] bg-white px-3 shadow-sm"
+                className="mt-3 flex min-h-[58px] items-center gap-3 rounded-[18px] border border-[#e5eadd] bg-white px-5 text-[15px] font-semibold text-[#052b24] shadow-sm"
               >
-                <Truck size={21} className="shrink-0 text-[#08613f]" />
-                <span className="text-[14px] font-medium">Pre-Order</span>
+                <CalendarDays size={21} className="text-[#08613f]" />
+
+                <span className="flex-1">Pre-order Events</span>
+
+                <ChevronRight size={21} />
               </Link>
-              
+
               <Link
                 href="/track-order"
                 onClick={onClose}

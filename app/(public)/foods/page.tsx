@@ -204,7 +204,7 @@ function FoodsPageContent() {
               </button>
             ))}
 
-            <Link href="/pre-order">Pre-Order</Link>
+            <Link href="/pre-orders">Pre-Order</Link>
 
           </div>
 

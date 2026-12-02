@@ -1080,7 +1080,7 @@ const HomeSections = () => {
               </p>
 
               <Link
-                href="/foods"
+                href="/pre-orders"
                 className="mt-6 rounded-full bg-[#ffcc00] px-7 py-3 text-sm font-bold text-black transition hover:bg-yellow-400"
               >
                 Order Now

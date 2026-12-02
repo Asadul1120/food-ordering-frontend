@@ -8,6 +8,7 @@ import {
   MapPin,
   UserRound,
   LogOut,
+  CalendarDays,
 } from "lucide-react";
 import { toast } from "sonner";
 import type { ReactNode } from "react";
@@ -18,6 +19,11 @@ import FoodCategoryNav from "@/components/share/FoodCategoryNav";
 const customerLinks = [
   { href: "/customer", label: "Dashboard", icon: Home },
   { href: "/customer/orders", label: "My Orders", icon: ClipboardList },
+  {
+    href: "/customer/pre-orders",
+    label: "My Pre-orders",
+    icon: CalendarDays,
+  },
   { href: "/customer/wishlist", label: "Wishlist", icon: Heart },
   { href: "/customer/addresses", label: "Addresses", icon: MapPin },
   { href: "/customer/profile", label: "Profile", icon: UserRound },
@@ -82,7 +88,7 @@ export default function CustomerShell({ children }: { children: ReactNode }) {
       .join("") || "U";
   return (
     <div className="min-h-screen bg-[#f8f6ee] font-sans text-[#102923]">
-      <FoodCategoryNav  />
+      <FoodCategoryNav />
       <nav className="flex justify-between border-b border-[#dce8e0] bg-white px-4 py-3 text-sm lg:hidden">
         <Link href="/foods">Full Menu</Link>
         <Link href="/track-order">Track Order</Link>

@@ -128,7 +128,7 @@ export default function FoodCategoryNav({
             </Link>
             
           ))}
-          <Link href="/pre-order">Pre-Order</Link>
+          <Link href="/pre-orders">Pre-Order</Link>
         </div>
 
         {/* Right: Other Navigation Links */}

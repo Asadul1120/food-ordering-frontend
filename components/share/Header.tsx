@@ -2,7 +2,7 @@
 
 import { useCallback, useState } from "react";
 import Link from "next/link";
-import { ShoppingCart, Menu, Heart } from "lucide-react";
+import { ShoppingCart, Menu, Heart, CalendarDays } from "lucide-react";
 
 import Logo from "./logo";
 import CartCount from "./cart-count";
@@ -11,7 +11,6 @@ import MobileMenu from "./mobile-menu";
 import HeaderSearchForm from "@/components/share/HeaderSearchForm";
 import RestaurantStatus from "@/components/share/restaurant-status";
 import { useRestaurantSetting } from "@/hooks/restaurant-setting.hook";
-
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -28,8 +27,6 @@ const Header = () => {
       <div className="bg-[#02170f]">
         <div className="mx-auto flex h-[33px] max-w-[1220px] items-center justify-between px-4 text-xs">
           <div className="flex items-center gap-2 font-medium">
-           
-
             {/* <span>Open now · until 11 PM</span> */}
             <RestaurantStatus />
           </div>
@@ -86,6 +83,7 @@ const Header = () => {
 
           {/* Right Actions */}
           <div className="ml-auto flex shrink-0 items-center gap-3 md:gap-6">
+        
             {/* User Dropdown - Desktop Only */}
             <div className="hidden md:block">
               <HeaderAccount />
@@ -106,7 +104,7 @@ const Header = () => {
       </div>
 
       {/* Mobile Drawer */}
-      
+
       {menuOpen && <MobileMenu onClose={closeMenu} />}
     </header>
   );
