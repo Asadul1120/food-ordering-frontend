@@ -64,7 +64,9 @@ export default function RegisterPage() {
           </div>
 
           {/* Footer */}
-          <p className="text-[12px] text-white/65">Savar, Dhaka · 3 PM–11 PM</p>
+          <p className="text-[12px] text-white/65">
+            {setting?.address || "Savar, Dhaka"} · 10 AM– 10 PM
+          </p>
         </section>
 
         {/* RIGHT SIDE */}

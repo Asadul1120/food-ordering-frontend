@@ -61,6 +61,7 @@ export type TrackingPaymentStatus =
   | "REFUNDED";
 
 // Public order tracking response
+
 export interface OrderTracking {
   customerName: string;
   customerPhone: string;
@@ -69,11 +70,26 @@ export interface OrderTracking {
   orderNumber: string;
   orderStatus: OrderStatus;
 
+  subtotal: string;
+  discountAmount: string;
+  deliveryCharge: string;
+  totalAmount: string;
+
   createdAt: string;
   updatedAt: string;
 
+  orderItems: {
+    id: string;
+    productName: string;
+    productPrice: string;
+    quantity: number;
+    subtotal: string;
+  }[];
+
   payments: {
+    paymentMethod: PaymentMethod;
     paymentStatus: TrackingPaymentStatus;
+    amount: string;
     paidAt: string | null;
   }[];
 }

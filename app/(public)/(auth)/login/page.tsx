@@ -46,7 +46,7 @@ export default function LoginPage() {
 
           {/* Footer */}
           <p className="text-[12px] font-normal text-white/65">
-            Savar, Dhaka · 3 PM–11 PM
+            {setting?.address || "Savar, Dhaka"} · 10 AM– 10 PM
           </p>
         </section>
 
