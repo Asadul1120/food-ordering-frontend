@@ -4,6 +4,7 @@ import type {
   AuthUser,
   ForgotPasswordPayload,
   LoginPayload,
+  LoginResultData,
   RegisterPayload,
   ResetPasswordPayload,
   VerifyLoginOtpData,
@@ -18,7 +19,7 @@ export const userRegister = (payload: RegisterPayload) => {
 };
 
 export const userLogin = (payload: LoginPayload) => {
-  return apiClient("/api/v1/auth/login", {
+  return apiClient<ApiResponse<LoginResultData>>("/api/v1/auth/login", {
     method: "POST",
     body: payload,
   });
@@ -52,30 +53,18 @@ export const refreshToken = () => {
   });
 };
 
-
 // Request password reset OTP
-export const forgotPassword = (
-  payload: ForgotPasswordPayload,
-) => {
-  return apiClient<ApiResponse>(
-    "/api/v1/auth/forgot-password",
-    {
-      method: "POST",
-      body: payload,
-    },
-  );
+export const forgotPassword = (payload: ForgotPasswordPayload) => {
+  return apiClient<ApiResponse>("/api/v1/auth/forgot-password", {
+    method: "POST",
+    body: payload,
+  });
 };
 
-
 // Reset password with OTP
-export const resetPassword = (
-  payload: ResetPasswordPayload,
-) => {
-  return apiClient<ApiResponse>(
-    "/api/v1/auth/reset-password",
-    {
-      method: "POST",
-      body: payload,
-    },
-  );
+export const resetPassword = (payload: ResetPasswordPayload) => {
+  return apiClient<ApiResponse>("/api/v1/auth/reset-password", {
+    method: "POST",
+    body: payload,
+  });
 };
