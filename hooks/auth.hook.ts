@@ -1,4 +1,4 @@
-import { getMe, refreshToken, userLogin, userLogout, userRegister, verifyLoginOtp } from "@/api/auth.api";
+import { forgotPassword, getMe, refreshToken, resetPassword, userLogin, userLogout, userRegister, verifyLoginOtp } from "@/api/auth.api";
 import {
   useMutation,
   useQuery,
@@ -76,5 +76,22 @@ export const useGetMe = () => {
 export const useRefreshToken = () => {
   return useMutation({
     mutationFn: refreshToken,
+  });
+};
+
+
+
+// Forgot Password Hook
+export const useForgotPassword = () => {
+  return useMutation({
+    mutationFn: forgotPassword,
+  });
+};
+
+
+// Reset Password Hook
+export const useResetPassword = () => {
+  return useMutation({
+    mutationFn: resetPassword,
   });
 };

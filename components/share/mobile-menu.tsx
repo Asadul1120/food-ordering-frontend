@@ -711,13 +711,13 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
               <Link
                 href="/pre-orders"
                 onClick={onClose}
-                className="mt-3 flex min-h-[58px] items-center gap-3 rounded-[18px] border border-[#e5eadd] bg-white px-5 text-[15px] font-semibold text-[#052b24] shadow-sm"
+                className="flex min-h-[55px] items-center gap-2 rounded-[18px] border border-[#edf0ec] bg-white px-3 shadow-sm"
               >
                 <CalendarDays size={21} className="text-[#08613f]" />
 
-                <span className="flex-1">Pre-order Events</span>
+                <span className="flex-1">Pre-order </span>
 
-                <ChevronRight size={21} />
+               
               </Link>
 
               <Link

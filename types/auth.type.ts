@@ -72,3 +72,16 @@ export interface VerifyLoginOtpData {
   refreshToken: string;
   role: UserRole;
 }
+
+
+
+
+export interface ForgotPasswordPayload {
+  email: string;
+}
+
+export interface ResetPasswordPayload {
+  email: string;
+  otp: string;
+  newPassword: string;
+}
