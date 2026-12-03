@@ -20,6 +20,7 @@ import { toast } from "sonner";
 
 import { useGetMe, useLogout } from "@/hooks/auth.hook";
 import { getErrorMessage } from "@/lib/utils";
+import SessionChecking from "../share/SessionChecking";
 
 const staffLinks = [
   {
@@ -109,16 +110,10 @@ export default function StaffShell({
   }, [mobileOpen]);
 
   // Session loading
-  if (userQuery.isPending) {
-    return (
-      <div
-        role="status"
-        className="flex min-h-screen items-center justify-center bg-[#faf7f0] text-[#08613f]"
-      >
-        Checking staff access...
-      </div>
-    );
-  }
+// Session loading
+if (userQuery.isPending) {
+  return <SessionChecking role="staff" />;
+}
 
   // Unauthenticated user
   if (userQuery.isError || !user) {

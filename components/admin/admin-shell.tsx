@@ -26,6 +26,7 @@ import { toast } from "sonner";
 
 import { useGetMe, useLogout } from "@/hooks/auth.hook";
 import { getErrorMessage } from "@/lib/utils";
+import SessionChecking from "../share/SessionChecking";
 
 const adminLinks = [
   {
@@ -143,14 +144,7 @@ export default function AdminShell({ children }: { children: ReactNode }) {
 
   // Session loading
   if (userQuery.isPending) {
-    return (
-      <div
-        role="status"
-        className="flex min-h-screen items-center justify-center bg-[#faf7f0] text-[#08613f]"
-      >
-        Checking admin access...
-      </div>
-    );
+    return <SessionChecking role="admin" />;
   }
 
   // User is not authenticated

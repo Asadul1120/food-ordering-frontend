@@ -15,6 +15,7 @@ import type { ReactNode } from "react";
 import { useGetMe, useLogout } from "@/hooks/auth.hook";
 import { getErrorMessage, roleRoutes } from "@/lib/utils";
 import FoodCategoryNav from "@/components/share/FoodCategoryNav";
+import SessionChecking from "../share/SessionChecking";
 
 const customerLinks = [
   { href: "/customer", label: "Dashboard", icon: Home },
@@ -46,12 +47,9 @@ export default function CustomerShell({ children }: { children: ReactNode }) {
     }
   };
 
-  if (userQuery.isPending)
-    return (
-      <div role="status" className="p-12 text-center text-[#08613f]">
-        Checking customer access...
-      </div>
-    );
+  if (userQuery.isPending) {
+    return <SessionChecking role="customer" />;
+  }
   if (userQuery.isError || !user || !user.isActive)
     return (
       <div className="p-12 text-center text-[#052b24]">
