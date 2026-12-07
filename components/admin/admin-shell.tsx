@@ -20,6 +20,7 @@ import {
   Settings,
   Wallet,
   CalendarDays,
+  UserRound,
 } from "lucide-react";
 
 import { toast } from "sonner";
@@ -73,6 +74,11 @@ const adminLinks = [
     href: "/dashboard/admin/wishlists",
     label: "Manage wishlist",
     icon: Heart,
+  },
+  {
+    href: "/dashboard/admin/profile",
+    label: "My Profile",
+    icon: UserRound,
   },
   {
     href: "/dashboard/admin/restaurant-settings",

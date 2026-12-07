@@ -1,4 +1,3 @@
-
 "use client";
 
 import Link from "next/link";
@@ -14,6 +13,7 @@ import {
   ShieldCheck,
   Menu,
   X,
+  UserRound,
 } from "lucide-react";
 
 import { toast } from "sonner";
@@ -39,17 +39,18 @@ const staffLinks = [
     icon: Package,
   },
   {
+    href: "/dashboard/staff/profile",
+    label: "My Profile",
+    icon: UserRound,
+  },
+  {
     href: "/",
     label: "View website",
     icon: ExternalLink,
   },
 ];
 
-export default function StaffShell({
-  children,
-}: {
-  children: ReactNode;
-}) {
+export default function StaffShell({ children }: { children: ReactNode }) {
   const router = useRouter();
   const pathname = usePathname();
 
@@ -110,19 +111,17 @@ export default function StaffShell({
   }, [mobileOpen]);
 
   // Session loading
-// Session loading
-if (userQuery.isPending) {
-  return <SessionChecking role="staff" />;
-}
+  // Session loading
+  if (userQuery.isPending) {
+    return <SessionChecking role="staff" />;
+  }
 
   // Unauthenticated user
   if (userQuery.isError || !user) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#faf7f0] p-6 text-[#052b24]">
         <div className="w-full max-w-md rounded-3xl bg-white p-8 text-center shadow-sm">
-          <h1 className="text-xl font-bold">
-            Unable to verify your session
-          </h1>
+          <h1 className="text-xl font-bold">Unable to verify your session</h1>
 
           <p className="mt-3 text-sm text-gray-500">
             Sign in with a staff account to continue.
@@ -155,9 +154,7 @@ if (userQuery.isPending) {
       <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-[#faf7f0] p-6 text-[#052b24]">
         <ShieldCheck size={36} />
 
-        <h1 className="text-2xl font-bold">
-          Staff access required
-        </h1>
+        <h1 className="text-2xl font-bold">Staff access required</h1>
 
         <Link
           href="/"
@@ -185,17 +182,12 @@ if (userQuery.isPending) {
       <aside
         id="staff-navigation"
         className={`fixed inset-y-0 left-0 z-[70] flex w-[240px] flex-col bg-[#031f14] px-5 py-7 text-white transition-transform duration-300 lg:z-30 lg:visible lg:translate-x-0 ${
-          mobileOpen
-            ? "visible translate-x-0"
-            : "invisible -translate-x-full"
+          mobileOpen ? "visible translate-x-0" : "invisible -translate-x-full"
         }`}
       >
         {/* Sidebar Brand */}
         <div className="flex items-center justify-between">
-          <Link
-            href="/dashboard/staff"
-            className="text-2xl font-bold"
-          >
+          <Link href="/dashboard/staff" className="text-2xl font-bold">
             Side Kitchen
             <span className="text-[#ffcc00]">.</span>
           </Link>
@@ -245,13 +237,9 @@ if (userQuery.isPending) {
 
         {/* Staff Profile */}
         <div className="mt-auto border-t border-white/10 pt-5">
-          <p className="truncate text-sm font-semibold">
-            {user.name}
-          </p>
+          <p className="truncate text-sm font-semibold">{user.name}</p>
 
-          <p className="mt-1 truncate text-xs text-white/50">
-            {user.email}
-          </p>
+          <p className="mt-1 truncate text-xs text-white/50">{user.email}</p>
 
           <button
             type="button"
@@ -281,10 +269,7 @@ if (userQuery.isPending) {
             <Menu size={23} />
           </button>
 
-          <Link
-            href="/dashboard/staff"
-            className="truncate font-bold"
-          >
+          <Link href="/dashboard/staff" className="truncate font-bold">
             Side Kitchen Dashboard
           </Link>
         </header>
@@ -293,13 +278,9 @@ if (userQuery.isPending) {
         <header className="hidden border-b border-[#e4ebe5] bg-white px-8 py-4 lg:block">
           <div className="flex items-center justify-between gap-4">
             <div>
-              <p className="text-xs text-[#73817b]">
-                Side Kitchen Café
-              </p>
+              <p className="text-xs text-[#73817b]">Side Kitchen Café</p>
 
-              <p className="mt-1 text-base font-semibold">
-                Staff dashboard
-              </p>
+              <p className="mt-1 text-base font-semibold">Staff dashboard</p>
             </div>
 
             <div className="flex items-center gap-4">
@@ -315,21 +296,15 @@ if (userQuery.isPending) {
               >
                 <LogOut size={16} />
 
-                {logout.isPending
-                  ? "Signing out..."
-                  : "Sign out"}
+                {logout.isPending ? "Signing out..." : "Sign out"}
               </button>
             </div>
           </div>
         </header>
 
         {/* Page Content */}
-        <main className="mx-auto max-w-[1500px] p-4 sm:p-8">
-          {children}
-        </main>
+        <main className="mx-auto max-w-[1500px] p-4 sm:p-8">{children}</main>
       </div>
     </div>
   );
 }
-
-
