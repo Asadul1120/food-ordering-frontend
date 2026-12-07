@@ -20,6 +20,7 @@ import {
   Settings,
   Wallet,
   CalendarDays,
+  BarChart3,
   UserRound,
 } from "lucide-react";
 
@@ -34,6 +35,11 @@ const adminLinks = [
     href: "/dashboard/admin",
     label: "Dashboard",
     icon: LayoutDashboard,
+  },
+  {
+    href: "/dashboard/admin/reports",
+    label: "Reports & Analytics",
+    icon: BarChart3,
   },
   {
     href: "/dashboard/admin/orders",
