@@ -254,11 +254,19 @@ const HomeSections = () => {
                         className="object-cover transition duration-500 group-hover:scale-105"
                       />
 
+                      {/* Diagonal Category Ribbon */}
+                      <div className="pointer-events-none absolute left-[-34px] top-[14px] z-10 w-[120px] -rotate-45 bg-[#08613f] py-[4px] text-center shadow-md">
+                        <span className="block text-[9px] font-semibold leading-none text-white p-[3px]">
+                          {product.category.name}
+                        </span>
+                      </div>
+
+                      {/* Sold Out Overlay */}
                       {soldOut && (
                         <>
-                          <div className="absolute inset-0 bg-black/40" />
+                          <div className="absolute inset-0 z-20 bg-black/40" />
 
-                          <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-semibold text-gray-800">
+                          <span className="absolute left-1/2 top-1/2 z-30 -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full bg-white px-4 py-2 text-xs font-semibold text-gray-800">
                             Sold out
                           </span>
                         </>
@@ -297,6 +305,7 @@ const HomeSections = () => {
               })}
           </div>
 
+          {/* Products Error */}
           {productsFailed && (
             <p role="alert" className="mt-4 text-center text-sm text-red-600">
               Could not load featured products.{" "}
@@ -310,6 +319,7 @@ const HomeSections = () => {
             </p>
           )}
 
+          {/* Empty Products */}
           {!productsLoading && !productsFailed && products.length === 0 && (
             <p className="mt-4 text-center text-sm text-gray-500">
               No featured foods available right now.

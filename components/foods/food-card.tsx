@@ -1,4 +1,3 @@
-
 "use client";
 
 import Image from "next/image";
@@ -19,13 +18,11 @@ type FoodCardProps = {
 export default function FoodCard({ product }: FoodCardProps) {
   const { addToCart } = useCart();
 
-  // Dynamic product details URL
   const detailsHref = `/foods/${product.id}`;
 
   const handleAddToCart = () => {
     try {
       addToCart(product);
-
       toast.success(`${product.name} added to cart`);
     } catch (error) {
       toast.error(getErrorMessage(error));
@@ -47,9 +44,16 @@ export default function FoodCard({ product }: FoodCardProps) {
           className="object-cover"
         />
 
+        {/* Diagonal Category Ribbon */}
+        <div className="pointer-events-none absolute left-[-34px] top-[12px] z-10 w-[120px] -rotate-45 bg-[#08613f] py-[4px] text-center shadow-md">
+          <span className="block text-[9px] font-semibold leading-none text-white p-[3px]">
+            {product.category.name}
+          </span>
+        </div>
+
         {/* Sold Out Overlay */}
         {!product.isAvailable && (
-          <div className="absolute inset-0 flex items-center justify-center bg-black/35">
+          <div className="absolute inset-0 z-20 flex items-center justify-center bg-black/35">
             <span className="rounded-full bg-white px-4 py-1 text-xs font-semibold text-[#092b20]">
               Sold out
             </span>
@@ -79,7 +83,6 @@ export default function FoodCard({ product }: FoodCardProps) {
           className="flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#08613f] text-[14px] font-semibold text-white shadow-sm transition hover:bg-[#064d34] disabled:cursor-not-allowed disabled:bg-[#f7f8f7] disabled:text-[#a6aeaa] disabled:shadow-none"
         >
           {product.isAvailable && <Plus size={16} aria-hidden="true" />}
-
           {product.isAvailable ? "Add to Cart" : "Sold out"}
         </button>
       </div>
