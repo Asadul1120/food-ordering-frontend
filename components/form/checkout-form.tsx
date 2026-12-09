@@ -928,10 +928,23 @@ export default function CheckoutForm() {
         </form.Subscribe>
 
         {/* Terms and Conditions */}
+
         <p className="mt-3 text-center text-[11px] leading-4 text-[#73817b]">
           By placing your order you agree to our{" "}
-          <span className="underline">Terms &amp; Conditions</span> and{" "}
-          <span className="underline">Refund &amp; Cancellation.</span>
+          <Link
+            href="/terms"
+            className="font-semibold text-[#08613f] underline"
+          >
+            Terms &amp; Conditions
+          </Link>{" "}
+          and{" "}
+          <Link
+            href="/refund-policy"
+            className="font-semibold text-[#08613f] underline"
+          >
+            Refund &amp; Cancellation
+          </Link>
+          .
         </p>
       </aside>
     </form>
