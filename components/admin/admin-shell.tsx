@@ -91,6 +91,7 @@ const adminLinks = [
     label: "Restaurant settings",
     icon: Settings,
   },
+
   {
     href: "/",
     label: "View Website",
