@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Bike, CreditCard, UtensilsCrossed } from "lucide-react";
+import { ArrowRight, Bike, ChefHat, Cloud, CloudBackup, CloudBackupIcon, CloudCog, ConciergeBell, CreditCard, LucideCloudDrizzle, UtensilsCrossed } from "lucide-react";
 import { toast } from "sonner";
 
 import { useCart } from "@/hooks/cart.hook";
@@ -35,9 +35,9 @@ const steps = [
 
 const features = [
   {
-    icon: UtensilsCrossed,
-    title: "Restaurant & Café",
-    description: "Meals, drinks, and café favorites",
+    icon: ChefHat,
+    title: "Cloud Kitchen",
+    description: "Meals, Pre-Order and Wishlist",
   },
   {
     icon: Bike,
@@ -117,7 +117,7 @@ const HomeSections = () => {
         <div className="mx-auto max-w-[1155px]">
           <div className="mb-8 text-center">
             <h2 className="text-2xl font-bold text-[#063b29]">
-              Explore the Menu
+              Explore the Category
             </h2>
 
             <p className="mt-2 text-sm text-gray-500">

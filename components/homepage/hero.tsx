@@ -2,266 +2,317 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronLeft, ChevronRight, Flame } from "lucide-react";
+import { ChevronLeft, ChevronRight, Flame, Pause, Play } from "lucide-react";
 import { useEffect, useState } from "react";
 
 import { useFeaturedProducts } from "@/hooks/product.hook";
 import { useRestaurantSetting } from "@/hooks/restaurant-setting.hook";
-import RestaurantStatus from "@/components/share/restaurant-status";
 
-const Hero = () => {
+const yellow =
+  "inline-flex items-center justify-center rounded-full bg-[#ffcc00] text-sm font-bold text-[#03291c] transition hover:bg-yellow-400";
+
+const arrow =
+  "grid h-10 w-10 shrink-0 place-items-center rounded-full border border-[#56816b] bg-white text-[#075b3d] transition hover:bg-[#075b3d] hover:text-white";
+
+export default function Hero() {
   const setting = useRestaurantSetting().data?.data;
-  const [activeIndex, setActiveIndex] = useState(0);
+  const query = useFeaturedProducts();
 
-  const featuredQuery = useFeaturedProducts();
-
-  const foodSlides = (featuredQuery.data?.data ?? []).filter(
+  const foods = (query.data?.data ?? []).filter(
     (product) => product.isFeatured === true,
   );
 
-  const totalSlides = foodSlides.length;
-  const currentIndex = totalSlides > 0 ? activeIndex % totalSlides : 0;
-  const activeFood = foodSlides[currentIndex];
+  const count = foods.length;
+  const [index, setIndex] = useState(0);
+  const [paused, setPaused] = useState(false);
+  const [failed, setFailed] = useState<string | null>(null);
 
-  const nextSlide = () => {
-    if (totalSlides <= 1) return;
+  const current = count ? index % count : 0;
+  const food = foods[current];
 
-    setActiveIndex((prev) => (prev + 1) % totalSlides);
-  };
-
-  const prevSlide = () => {
-    if (totalSlides <= 1) return;
-
-    setActiveIndex(
-      (prev) => ((prev % totalSlides) - 1 + totalSlides) % totalSlides,
-    );
-  };
-
-  // Rotate only when there is more than one featured food.
+  // Respect the user's reduced-motion preference.
   useEffect(() => {
-    if (totalSlides <= 1) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setPaused(true);
+    }
+  }, []);
 
-    const interval = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % totalSlides);
-    }, 4500);
+  // Automatic slider.
+  useEffect(() => {
+    if (count < 2 || paused) return;
 
-    return () => clearInterval(interval);
-  }, [totalSlides]);
+    const timer = window.setInterval(() => {
+      setIndex((previous) => (previous + 1) % count);
+    }, 5000);
+
+    return () => window.clearInterval(timer);
+  }, [count, paused]);
+
+  function select(nextIndex: number) {
+    if (!count) return;
+
+    setIndex((nextIndex + count) % count);
+    setPaused(true);
+  }
 
   return (
     <>
-      <section className="overflow-hidden bg-gradient-to-br pt-[60px] md:pt-0 from-[#eef8f2] via-[#edf7f1] to-[#f1f4d9]">
-        <div className="mx-auto grid max-w-[1155px] items-center gap-12 px-5 py-14 lg:grid-cols-2 lg:gap-16 lg:py-[62px]">
-          {/* Left Content */}
-          <div>
+      {/* ================= HERO SECTION ================= */}
+      <section className="overflow-hidden bg-gradient-to-br from-[#eef8f2] via-[#edf7f1] to-[#f1f4d9] pt-[60px] md:pt-0">
+        {/* Same width and padding as FoodCategoryNav */}
+        <div className="mx-auto grid w-full max-w-[1220px] grid-cols-1 px-4 sm:px-5 lg:grid-cols-2">
+          {/* ================= LEFT CONTENT ================= */}
+          <div className="min-w-0 self-center py-10 lg:py-14 lg:pr-8">
+            {/* Top Badge */}
             <span className="inline-flex rounded-full border border-[#a5d9bd] bg-white px-4 py-1.5 text-xs font-bold tracking-[2px] text-[#075b3d]">
               MADE FOR GOOD MOMENTS
             </span>
 
-            {/* <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#03291c] sm:text-5xl lg:text-[45px]">
-              Restaurant meals.
-              <span className="block text-[#08613f]">Café favorites.</span>
-            </h1> */}
-            {setting?.tagline && (
-              <h1 className="mt-5 text-4xl font-extrabold leading-[1.08] tracking-tight text-[#03291c] sm:text-5xl lg:text-[42px]">
-                {setting.tagline}
-              </h1>
-            )}
-           
+            {/* Restaurant Heading */}
+            <h1 className="mt-5 text-balance break-words text-4xl font-extrabold leading-[1.1] tracking-tight text-[#03291c] sm:text-5xl lg:text-[42px]">
+              {setting?.tagline || (
+                <>
+                  Restaurant meals.
+                  <span className="block text-[#08613f]">Café favorites.</span>
+                </>
+              )}
+            </h1>
 
-            <p className="mt-6 max-w-[500px] text-[15px] leading-7 text-gray-700">
+            {/* Description */}
+            <p className="mt-5 max-w-[500px] text-[15px] leading-7 text-gray-700">
               {setting?.description ??
                 "Restaurant meals and handcrafted coffee, delivered to your door."}
             </p>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
-              <Link
-                href="/foods"
-                className="rounded-full bg-[#ffcc00] px-7 py-3.5 text-sm font-semibold text-black transition hover:bg-yellow-400"
-              >
+            {/* Action Buttons */}
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link href="/foods" className={`${yellow} px-6 py-3.5`}>
                 Order Now
               </Link>
 
               <Link
                 href="#menu-categories"
-                className="rounded-full border border-[#08613f] px-7 py-3.5 text-sm font-semibold text-[#075b3d] transition hover:bg-[#075b3d] hover:text-white"
+                className="rounded-full border border-[#08613f] px-5 py-3.5 text-sm font-semibold text-[#075b3d] transition hover:bg-[#075b3d] hover:text-white"
               >
                 View Categories
               </Link>
             </div>
 
-            {/* Restaurant Information */}
-            <div className="mt-8 flex flex-wrap items-center gap-x-5 gap-y-3 text-sm text-gray-700">
-              <RestaurantStatus />
+            {/* Hero Stats */}
+            <div className="mt-8 grid grid-cols-4 w-3/4 border-t border-[#d8d1c2] pt-4 text-[#292b26]">
+              <div className="text-center sm:text-left">
+                <p className="text-3xl font-semibold leading-none sm:text-4xl">
+                  6
+                </p>
+                <p className="mt-2 text-[8px] font-medium uppercase tracking-[1.5px] text-[#77756d] sm:text-[9px]">
+                  Ways to order
+                </p>
+              </div>
 
-              {setting?.deliveryArea && (
-                <span>Delivery in {setting.deliveryArea}</span>
-              )}
+              <div className="text-center">
+                <p className="text-3xl font-semibold leading-none sm:text-4xl">
+                  2
+                </p>
+                <p className="mt-2 text-[8px] font-medium uppercase tracking-[1.5px] text-[#77756d] sm:text-[9px]">
+                  Kitchens
+                </p>
+              </div>
 
-              <span>bKash · Cash on Delivery</span>
+              <div className="text-center sm:text-right">
+                <p className="text-3xl font-semibold leading-none sm:text-4xl">
+                  48 h
+                </p>
+                <p className="mt-2 text-[8px] font-medium uppercase tracking-[1.5px] text-[#77756d] sm:text-[9px]">
+                  To plan a feast
+                </p>
+              </div>
             </div>
           </div>
 
-          {/* Featured Food Slider */}
-          <div className="relative mx-auto w-full max-w-[575px] pt-4">
-            <div className="absolute -inset-2 rotate-[5deg] rounded-[35px] bg-[#e8d95c]" />
-            <div className="absolute -inset-2 -rotate-[3deg] rounded-[35px] bg-[#287c59]" />
+          {/* ================= RIGHT FOOD SLIDER ================= */}
+          <div
+            role="region"
+            aria-label="Featured foods"
+            className="relative isolate grid min-w-0 items-center pb-6 pt-12 ml-10 text-[#03291c] lg:py-8 lg:pl-16"
+          >
+            {/* Curved Green and Yellow Background */}
+            <div
+              aria-hidden="true"
+              className="absolute -inset-x-16 inset-y-0 -z-10 rounded-[50%_50%_0_0/72px_72px] border-t-[7px] border-[#e8d95c] bg-[#eef8f2] lg:left-0 lg:-right-[50vw] lg:rounded-[160px_0_0_105px/65%_0_0_35%] lg:border-l-[8px] lg:border-t-0"
+            />
 
-            <div className="absolute -left-5 top-0 z-20 flex items-center gap-2 rounded-full bg-white px-4 py-2 text-xs font-bold text-gray-800 shadow-lg">
-              <Flame size={18} className="text-orange-500" aria-hidden="true" />
-              Most loved
-            </div>
-
-            <div className="relative aspect-[1.42] min-h-[260px] overflow-hidden rounded-[30px] border-[4px] border-white bg-gray-200 shadow-2xl sm:min-h-0">
-              {featuredQuery.isLoading ? (
-                <div className="absolute inset-0 animate-pulse bg-gray-300">
-                  <div className="absolute bottom-10 left-6 space-y-3">
-                    <div className="h-3 w-28 rounded bg-gray-400" />
-                    <div className="h-7 w-48 rounded bg-gray-400" />
-                    <div className="h-5 w-20 rounded bg-gray-400" />
-                    <div className="h-10 w-28 rounded-full bg-gray-400" />
-                  </div>
+            <div className="mx-auto w-full min-w-0 max-w-[440px] ml-18">
+              {/* Loading State */}
+              {query.isLoading ? (
+                <div
+                  role="status"
+                  className="grid min-h-[260px] place-items-center motion-safe:animate-pulse"
+                >
+                  Loading dishes…
                 </div>
-              ) : featuredQuery.isError ? (
-                <div className="flex h-full items-center justify-center">
-                  <p className="text-sm text-gray-500">
-                    Failed to load featured foods.
+              ) : query.isError || !food ? (
+                /* Empty or Error State */
+                <div className="py-14 text-center">
+                  <p>
+                    {query.isError
+                      ? "Couldn’t load featured foods."
+                      : "No featured foods available."}
                   </p>
+
+                  <Link href="/foods" className={`${yellow} mt-4 px-5 py-3`}>
+                    Explore Foods
+                  </Link>
                 </div>
-              ) : activeFood ? (
+              ) : (
                 <>
-                  {activeFood.imageUrl && (
-                    <Image
-                      key={activeFood.id}
-                      src={activeFood.imageUrl}
-                      alt={activeFood.name}
-                      fill
-                      priority={currentIndex === 0}
-                      sizes="(max-width: 768px) 100vw, 575px"
-                      className="object-cover transition-all duration-700"
+                  {/* Food Image */}
+                  <div className="relative mx-auto grid aspect-[33/23] w-full max-w-[330px] place-items-center sm:max-w-[440px] ">
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-3 -z-10 rounded-full bg-[#8fda85]/35 blur-2xl"
                     />
-                  )}
 
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#001b10]/95 via-[#001b10]/25 to-transparent" />
+                    {food.imageUrl && food.imageUrl !== failed ? (
+                      <Image
+                        key={food.id}
+                        src={food.imageUrl}
+                        alt={food.name}
+                        fill
+                        priority={current === 0}
+                        sizes="(max-width: 369px) calc(100vw - 40px), (max-width: 639px) 330px, 440px"
+                        onError={() => setFailed(food.imageUrl ?? null)}
+                        className="object-contain [mask-image:radial-gradient(ellipse_closest-side,black_88%,transparent_106%)] motion-safe:animate-[heroDish_450ms_ease-out]"
+                      />
+                    ) : (
+                      <Flame size={54} className="text-[#08613f]" />
+                    )}
 
-                  {totalSlides > 1 && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={prevSlide}
-                        aria-label="Previous food"
-                        className="absolute left-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#806c42]/90 text-white transition hover:bg-[#ffcc00] hover:text-black"
-                      >
-                        <ChevronLeft size={24} strokeWidth={2} />
-                      </button>
+                    <span className="absolute left-0 top-2 inline-flex items-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-bold text-[#03291c] shadow-md sm:-left-5">
+                      <Flame size={16} className="text-orange-500" />
+                      Most loved
+                    </span>
+                  </div>
 
-                      <button
-                        type="button"
-                        onClick={nextSlide}
-                        aria-label="Next food"
-                        className="absolute right-3 top-1/2 z-10 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-[#806c42]/90 text-white transition hover:bg-[#ffcc00] hover:text-black"
-                      >
-                        <ChevronRight size={24} strokeWidth={2} />
-                      </button>
-                    </>
-                  )}
-
-                  <div className="absolute bottom-20 left-25 z-10">
-                    <p className="text-xs font-bold tracking-wider text-[#ffcc33]">
-                      FEATURED FOOD
-                    </p>
-
-                    <h2 className="mt-2 text-2xl font-extrabold text-white sm:text-3xl">
-                      {activeFood.name}
-                    </h2>
-
-                    <p className="mt-2 text-xl font-bold text-[#ffcc33]">
-                      ৳{activeFood.price}
-                    </p>
+                  {/* Food Information */}
+                  <div className="mx-auto mt-4 flex w-full max-w-[390px] items-center  justify-between gap-3">
+                    <div
+                      className="min-w-0"
+                      aria-live={paused ? "polite" : "off"}
+                    >
+                      <p className="text-[11px] font-bold tracking-[2px] text-[#075b3d]">
+                        FEATURED FOOD
+                      </p>
+                      <h2 className="mt-1 break-words text-xl font-extrabold leading-tight sm:text-2xl">
+                        {food.name}
+                      </h2>
+                      <p className="mt-1 text-lg font-bold text-[#075b3d]">
+                        ৳{food.price}
+                      </p>
+                    </div>
 
                     <Link
-                      href={`/foods/${activeFood.id}`}
-                      className="mt-4 inline-flex rounded-full bg-[#ffcc00] px-5 py-2.5 text-sm font-semibold text-black transition hover:bg-yellow-400"
+                      href={`/foods/${food.id}`}
+                      onFocus={() => setPaused(true)}
+                      className={`${yellow} shrink-0 px-4 py-3 sm:px-6`}
                     >
                       Order Now
                     </Link>
                   </div>
 
-                  {totalSlides > 1 && (
-                    <div className="absolute bottom-5 right-6 z-10 flex items-center gap-2">
-                      {foodSlides.map((food, index) => (
-                        <button
-                          key={food.id}
-                          type="button"
-                          aria-label={`Go to slide ${index + 1}`}
-                          onClick={() => setActiveIndex(index)}
-                          className={`h-2.5 rounded-full transition-all duration-300 ${
-                            currentIndex === index
-                              ? "w-6 bg-[#ffcc00]"
-                              : "w-2.5 bg-white/60 hover:bg-white"
-                          }`}
-                        />
-                      ))}
+                  {/* Slider Navigation */}
+                  {count > 1 && (
+                    <div className="mx-auto mt-4 flex w-full max-w-[390px] items-center gap-2 border-t border-[#a5d9bd] pt-3">
+                      <button
+                        type="button"
+                        aria-label="Previous food"
+                        className={arrow}
+                        onClick={() => select(current - 1)}
+                      >
+                        <ChevronLeft size={19} />
+                      </button>
+
+                      <button
+                        type="button"
+                        aria-label="Next food"
+                        className={arrow}
+                        onClick={() => select(current + 1)}
+                      >
+                        <ChevronRight size={19} />
+                      </button>
+
+                      <div className="ml-auto flex items-center">
+                        {count > 5 ? (
+                          <span className="px-2 text-sm tabular-nums">
+                            {current + 1} / {count}
+                          </span>
+                        ) : (
+                          foods.map((item, itemIndex) => (
+                            <button
+                              key={item.id}
+                              type="button"
+                              aria-label={`Show ${item.name}`}
+                              aria-current={current === itemIndex}
+                              onClick={() => select(itemIndex)}
+                              className="grid h-10 w-6 place-items-center"
+                            >
+                              <span
+                                className={`h-2 rounded-full transition-all duration-300 ${
+                                  current === itemIndex
+                                    ? "w-5 bg-[#075b3d]"
+                                    : "w-2 bg-[#56816b]"
+                                }`}
+                              />
+                            </button>
+                          ))
+                        )}
+                      </div>
+
+                      <button
+                        type="button"
+                        aria-label={paused ? "Play slides" : "Pause slides"}
+                        className={arrow}
+                        onClick={() => setPaused((previous) => !previous)}
+                      >
+                        {paused ? <Play size={15} /> : <Pause size={15} />}
+                      </button>
                     </div>
                   )}
                 </>
-              ) : (
-                <div className="flex h-full flex-col items-center justify-center gap-3">
-                  <Flame size={32} className="text-[#075b3d]" />
-
-                  <p className="text-sm font-medium text-gray-600">
-                    No featured foods available.
-                  </p>
-
-                  <Link
-                    href="/foods"
-                    className="rounded-full bg-[#ffcc00] px-5 py-2 text-sm font-semibold text-black transition hover:bg-yellow-400"
-                  >
-                    Explore Foods
-                  </Link>
-                </div>
               )}
             </div>
           </div>
         </div>
       </section>
 
-      {/* Feature Section */}
+      {/* ================= FEATURE SECTION ================= */}
       <section className="border-b border-gray-100 bg-white">
-        <div className="mx-auto grid max-w-[1155px] grid-cols-1 divide-y divide-gray-100 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0">
-          <div className="py-5 text-center">
-            <h3 className="text-sm font-bold text-[#075b3d]">
-              Fresh & Made to Order
-            </h3>
-
-            <p className="mt-1 text-xs text-gray-500">
-              Prepared when you order
-            </p>
-          </div>
-
-          <div className="py-5 text-center">
-            <h3 className="text-sm font-bold text-[#075b3d]">
-              Fast Local Delivery
-            </h3>
-
-            {setting?.deliveryArea && (
-              <p className="mt-1 text-xs text-gray-500">
-                {setting.deliveryArea}
-              </p>
-            )}
-          </div>
-
-          <div className="py-5 text-center">
-            <h3 className="text-sm font-bold text-[#075b3d]">Pay Your Way</h3>
-
-            <p className="mt-1 text-xs text-gray-500">
-              bKash & Cash on Delivery
-            </p>
-          </div>
+        <div className="mx-auto grid max-w-[1220px] divide-y divide-gray-100 px-4 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-5">
+          {[
+            ["Fresh & Made to Order", "Prepared when you order"],
+            ["Fast Local Delivery", setting?.deliveryArea],
+            ["Pay Your Way", "bKash & Cash on Delivery"],
+          ].map(([title, text]) => (
+            <div key={title} className="py-5 text-center">
+              <h3 className="text-sm font-bold text-[#075b3d]">{title}</h3>
+              {text && <p className="mt-1 text-xs text-gray-500">{text}</p>}
+            </div>
+          ))}
         </div>
       </section>
+
+      {/* ================= CUSTOM ANIMATION ================= */}
+      <style>{`
+        @keyframes heroDish {
+          from {
+            opacity: 0;
+            transform: translateY(6px) scale(0.97);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+      `}</style>
     </>
   );
-};
-
-export default Hero;
+}
