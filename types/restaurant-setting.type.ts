@@ -1,5 +1,4 @@
 
-
 export interface RestaurantHour {
   dayOfWeek: number;
   isClosed: boolean;
@@ -23,6 +22,22 @@ export interface RestaurantSetting {
   deliveryArea: string | null;
   googleMapsUrl: string | null;
   facebookUrl: string | null;
+
+  // Hero Section
+  heroBadge: string | null;
+
+  heroStat1Value: string | null;
+  heroStat1Label: string | null;
+
+  heroStat2Value: string | null;
+  heroStat2Label: string | null;
+
+  heroStat3Value: string | null;
+  heroStat3Label: string | null;
+
+  // Footer
+  footerDescription: string | null;
+
   timezone: string;
   hours: RestaurantHour[];
 }

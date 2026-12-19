@@ -65,7 +65,7 @@ export default function Hero() {
           <div className="min-w-0 self-center py-10 lg:py-14 lg:pr-8">
             {/* Top Badge */}
             <span className="inline-flex rounded-full border border-[#a5d9bd] bg-white px-4 py-1.5 text-xs font-bold tracking-[2px] text-[#075b3d]">
-              MADE FOR GOOD MOMENTS
+              {setting?.heroBadge || "MADE FOR GOOD MOMENTS"}
             </span>
 
             {/* Restaurant Heading */}
@@ -99,34 +99,41 @@ export default function Hero() {
             </div>
 
             {/* Hero Stats */}
-            <div className="mt-8 grid grid-cols-4 w-3/4 border-t border-[#d8d1c2] pt-4 text-[#292b26]">
+            <div className="mt-8 grid w-3/4 grid-cols-3 border-t border-[#d8d1c2] pt-4 text-[#292b26]">
+              {/* First Stat */}
               <div className="text-center sm:text-left">
                 <p className="text-3xl font-semibold leading-none sm:text-4xl">
-                  6
+                  {setting?.heroStat1Value || "6"}
                 </p>
+
                 <p className="mt-2 text-[8px] font-medium uppercase tracking-[1.5px] text-[#77756d] sm:text-[9px]">
-                  Ways to order
+                  {setting?.heroStat1Label || "Ways to order"}
                 </p>
               </div>
 
+              {/* Second Stat */}
               <div className="text-center">
                 <p className="text-3xl font-semibold leading-none sm:text-4xl">
-                  2
+                  {setting?.heroStat2Value || "2"}
                 </p>
+
                 <p className="mt-2 text-[8px] font-medium uppercase tracking-[1.5px] text-[#77756d] sm:text-[9px]">
-                  Kitchens
+                  {setting?.heroStat2Label || "Kitchens"}
                 </p>
               </div>
 
+              {/* Third Stat */}
               <div className="text-center sm:text-right">
                 <p className="text-3xl font-semibold leading-none sm:text-4xl">
-                  48 h
+                  {setting?.heroStat3Value || "48 h"}
                 </p>
+
                 <p className="mt-2 text-[8px] font-medium uppercase tracking-[1.5px] text-[#77756d] sm:text-[9px]">
-                  To plan a feast
+                  {setting?.heroStat3Label || "To plan a feast"}
                 </p>
               </div>
             </div>
+
           </div>
 
           {/* ================= RIGHT FOOD SLIDER ================= */}

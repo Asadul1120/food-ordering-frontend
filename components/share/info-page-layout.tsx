@@ -3,6 +3,7 @@
 import Link from "next/link";
 
 import { usePublicContentPage } from "@/hooks/content-page.hook";
+import FoodCategoryNav from "./FoodCategoryNav";
 
 interface Props {
   slug: string;
@@ -51,21 +52,34 @@ export default function InfoPageLayout({ slug }: Props) {
   }
 
   return (
-    <div className="bg-[#faf7f0] text-[#052b24]">
+    <div className="bg-[#faf7f0] text-[#052b24] pt-[60px] md:pt-0">
+      <FoodCategoryNav />
       {/* Page Heading */}
+
       <section className="border-b border-[#dce8e0] bg-[#edf7f1]">
-        <div className="mx-auto max-w-[1166px] px-4 py-10 md:py-12">
-          <p className="text-[11px] font-bold tracking-[2px] text-[#08613f]">
-            {page.eyebrow}
-          </p>
+        <div className="mx-auto flex max-w-[1166px] flex-col justify-between gap-6 py-10 sm:flex-row sm:items-center md:py-12">
+          <div>
+            <p className="text-[11px] font-bold tracking-[2px] text-[#08613f]">
+              {page.eyebrow}
+            </p>
 
-          <h1 className="mt-2 text-[30px] font-bold leading-tight tracking-tight text-[#052b24] md:text-[36px]">
-            {page.title}
-          </h1>
+            <h1 className="mt-2 text-[30px] font-bold leading-tight tracking-tight text-[#052b24] md:text-[36px]">
+              {page.title}
+            </h1>
 
-          <p className="mt-2 max-w-[760px] text-[14px] leading-6 text-[#73817b]">
-            {page.description}
-          </p>
+            <p className="mt-2 max-w-[760px] text-[14px] leading-6 text-[#73817b]">
+              {page.description}
+            </p>
+          </div>
+
+          <div className="shrink-0">
+            <Link
+              href="/"
+              className="inline-flex h-[44px] items-center justify-center rounded-full bg-[#08613f] px-6 text-[13px] font-bold text-white transition hover:bg-[#06512e]"
+            >
+              Back to Home
+            </Link>
+          </div>
         </div>
       </section>
 
