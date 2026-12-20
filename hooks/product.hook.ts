@@ -4,6 +4,8 @@ import {
   getProducts,
   getFeaturedProducts,
   getProductById,
+  getTodaysAvailableProducts,
+  getSlidingProducts,
 } from "@/api/product.api";
 
 import type { ProductQuery } from "@/types/product.type";
@@ -46,6 +48,31 @@ export const useProductById = (id: string) => {
     queryFn: ({ signal }) => getProductById(id, signal),
 
     enabled: Boolean(id),
+
+    staleTime: 30 * 1000,
+    retry: 1,
+  });
+};
+
+
+// Today's Available Products
+export const useTodaysAvailableProducts = () => {
+  return useQuery({
+    queryKey: ["products", "today-available"],
+
+    queryFn: ({ signal }) => getTodaysAvailableProducts(signal),
+
+    staleTime: 30 * 1000,
+    retry: 1,
+  });
+};
+
+// Hero Sliding Products
+export const useSlidingProducts = () => {
+  return useQuery({
+    queryKey: ["products", "sliding"],
+
+    queryFn: ({ signal }) => getSlidingProducts(signal),
 
     staleTime: 30 * 1000,
     retry: 1,

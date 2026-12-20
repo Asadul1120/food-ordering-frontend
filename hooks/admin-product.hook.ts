@@ -7,6 +7,8 @@ import {
   deleteAdminProduct,
   updateProductAvailability,
   updateProductFeatured,
+  updateProductSliding,
+  updateProductTodaysAvailable,
 } from "@/api/admin-product.api";
 
 import type { AdminProductQuery } from "@/types/admin-product.type";
@@ -70,11 +72,23 @@ export const useAdminProductActions = () => {
     onSuccess: refreshProducts,
   });
 
+  const changeTodaysAvailable = useMutation({
+  mutationFn: updateProductTodaysAvailable,
+  onSuccess: refreshProducts,
+});
+
+const changeSliding = useMutation({
+  mutationFn: updateProductSliding,
+  onSuccess: refreshProducts,
+});
+
   return {
     createProduct,
     updateProduct,
     deleteProduct,
     changeAvailability,
     changeFeatured,
+    changeTodaysAvailable,
+    changeSliding,
   };
 };

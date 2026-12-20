@@ -1,4 +1,3 @@
-
 import { z } from "zod";
 
 export const adminProductSchema = z.object({
@@ -29,23 +28,18 @@ export const adminProductSchema = z.object({
   price: z
     .string()
     .trim()
-    .regex(
-      /^\d+(\.\d{1,2})?$/,
-      "Enter a price with up to 2 decimal places",
-    )
-    .refine(
-      (value) => Number(value) > 0,
-      "Price must be greater than 0",
-    ),
+    .regex(/^\d+(\.\d{1,2})?$/, "Enter a price with up to 2 decimal places")
+    .refine((value) => Number(value) > 0, "Price must be greater than 0"),
 
-  preparationTime: z.string().refine(
-    (value) =>
-      value === "" ||
-      (/^\d+$/.test(value) && Number(value) > 0),
-    "Preparation time must be a positive whole number",
-  ),
+  isTodaysAvailable: z.boolean(),
+  isSliding: z.boolean(),
+
+  preparationTime: z
+    .string()
+    .refine(
+      (value) => value === "" || (/^\d+$/.test(value) && Number(value) > 0),
+      "Preparation time must be a positive whole number",
+    ),
 });
 
-export type AdminProductFormValues = z.infer<
-  typeof adminProductSchema
->;
+export type AdminProductFormValues = z.infer<typeof adminProductSchema>;

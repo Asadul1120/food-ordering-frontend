@@ -8,6 +8,8 @@ export interface Product {
   imageUrl: string;
   isAvailable: boolean;
   isFeatured: boolean;
+  isTodaysAvailable: boolean;
+  isSliding: boolean;
   preparationTime: number | null;
 
   category: {
@@ -21,6 +23,7 @@ export interface ProductQuery {
   page: number;
   limit: number;
   categoryId?: string;
+  isTodaysAvailable?: boolean;
   minPrice?: number;
   maxPrice?: number;
   sortBy: "createdAt" | "price" | "name";

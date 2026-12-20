@@ -30,3 +30,25 @@ export const getProductById = (id: string, signal?: AbortSignal) => {
     },
   );
 };
+
+// Get Today's Available Products
+export const getTodaysAvailableProducts = (signal?: AbortSignal) => {
+  return apiClient<ApiResponse<Product[]>>(
+    "/api/v1/products/todays-available",
+    {
+      method: "GET",
+      signal,
+    },
+  );
+};
+
+// Get Hero Sliding Products
+export const getSlidingProducts = (signal?: AbortSignal) => {
+  return apiClient<ApiResponse<Product[]>>(
+    "/api/v1/products/sliding",
+    {
+      method: "GET",
+      signal,
+    },
+  );
+};

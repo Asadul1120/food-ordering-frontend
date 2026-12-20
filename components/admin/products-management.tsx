@@ -3,7 +3,16 @@
 import { useEffect, useState } from "react";
 import Image from "next/image";
 
-import { Pencil, Plus, RefreshCw, Star, Trash2, X } from "lucide-react";
+import {
+  Pencil,
+  Plus,
+  RefreshCw,
+  Star,
+  Trash2,
+  X,
+  CalendarCheck,
+  Images,
+} from "lucide-react";
 
 import { toast } from "sonner";
 
@@ -115,6 +124,42 @@ export default function ProductsManagement() {
       });
 
       toast.success("Featured status updated");
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  // Change Today's Available Status
+  const handleTodaysAvailable = async (product: Product) => {
+    setBusyId(product.id);
+
+    try {
+      await actions.changeTodaysAvailable.mutateAsync({
+        id: product.id,
+        isTodaysAvailable: !product.isTodaysAvailable,
+      });
+
+      toast.success("Today's available status updated");
+    } catch (error) {
+      toast.error(getErrorMessage(error));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
+  // Change Hero Sliding Status
+  const handleSliding = async (product: Product) => {
+    setBusyId(product.id);
+
+    try {
+      await actions.changeSliding.mutateAsync({
+        id: product.id,
+        isSliding: !product.isSliding,
+      });
+
+      toast.success("Sliding status updated");
     } catch (error) {
       toast.error(getErrorMessage(error));
     } finally {
@@ -237,7 +282,7 @@ export default function ProductsManagement() {
         ) : (
           /* Product Table */
           <div className="overflow-x-auto">
-            <table className="w-full min-w-[950px] text-left text-sm">
+            <table className="w-full min-w-[1150px] text-left text-sm">
               <thead className="bg-[#f8faf7] text-xs text-[#73817b]">
                 <tr>
                   {[
@@ -246,6 +291,8 @@ export default function ProductsManagement() {
                     "Price",
                     "Availability",
                     "Featured",
+                    "Today's Available",
+                    "Sliding",
                     "Actions",
                   ].map((heading) => (
                     <th
@@ -341,6 +388,54 @@ export default function ProductsManagement() {
                           fill={product.isFeatured ? "currentColor" : "none"}
                         />
                         {product.isFeatured ? "Featured" : "Normal"}
+                      </button>
+                    </td>
+
+                    {/* Today's Available */}
+                    <td className="px-5 py-4">
+                      <button
+                        type="button"
+                        disabled={busyId !== null}
+                        onClick={() => void handleTodaysAvailable(product)}
+                        aria-label={`Change today's available status for ${product.name}`}
+                        aria-pressed={product.isTodaysAvailable}
+                        className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold disabled:opacity-50 ${
+                          product.isTodaysAvailable
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-gray-100 text-gray-500"
+                        }`}
+                      >
+                        <CalendarCheck size={13} />
+
+                        {busyId === product.id
+                          ? "Updating..."
+                          : product.isTodaysAvailable
+                            ? "Enabled"
+                            : "Disabled"}
+                      </button>
+                    </td>
+
+                    {/* Hero Sliding */}
+                    <td className="px-5 py-4">
+                      <button
+                        type="button"
+                        disabled={busyId !== null}
+                        onClick={() => void handleSliding(product)}
+                        aria-label={`Change sliding status for ${product.name}`}
+                        aria-pressed={product.isSliding}
+                        className={`flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-semibold disabled:opacity-50 ${
+                          product.isSliding
+                            ? "bg-emerald-50 text-emerald-700"
+                            : "bg-gray-100 text-gray-500"
+                        }`}
+                      >
+                        <Images size={13} />
+
+                        {busyId === product.id
+                          ? "Updating..."
+                          : product.isSliding
+                            ? "Enabled"
+                            : "Disabled"}
                       </button>
                     </td>
 

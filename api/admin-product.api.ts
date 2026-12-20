@@ -81,6 +81,40 @@ export const updateProductFeatured = ({
   );
 };
 
+// Update Today's Available Status
+export const updateProductTodaysAvailable = ({
+  id,
+  isTodaysAvailable,
+}: {
+  id: string;
+  isTodaysAvailable: boolean;
+}) => {
+  return apiClient<ApiResponse>(
+    `/api/v1/products/${encodeURIComponent(id)}/today-available`,
+    {
+      method: "PATCH",
+      body: { isTodaysAvailable },
+    },
+  );
+};
+
+// Update Sliding Status
+export const updateProductSliding = ({
+  id,
+  isSliding,
+}: {
+  id: string;
+  isSliding: boolean;
+}) => {
+  return apiClient<ApiResponse>(
+    `/api/v1/products/${encodeURIComponent(id)}/sliding`,
+    {
+      method: "PATCH",
+      body: { isSliding },
+    },
+  );
+};
+
 // Delete Product
 export const deleteAdminProduct = (id: string) => {
   return apiClient<ApiResponse>(`/api/v1/products/${encodeURIComponent(id)}`, {
