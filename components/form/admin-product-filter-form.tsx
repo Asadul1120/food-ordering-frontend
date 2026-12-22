@@ -9,11 +9,14 @@ import { useCategories } from "@/hooks/category.hook";
 import type { CategorySection } from "@/types/category.type";
 
 type Props = {
-  section: CategorySection;
+  section?: CategorySection | "ALL";
   onApply: (filters: { search: string; categoryId: string }) => void;
 };
 
-export default function AdminProductFilterForm({ section, onApply }: Props) {
+export default function AdminProductFilterForm({
+  section = "ALL",
+  onApply,
+}: Props) {
   const [search, setSearch] = useState("");
   const [categoryId, setCategoryId] = useState("");
 
