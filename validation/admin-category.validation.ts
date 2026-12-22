@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const adminCategorySchema = z.object({
+  section: z.enum(["MENU", "KITCHEN_STORE"]),
   name: z
     .string()
     .trim()

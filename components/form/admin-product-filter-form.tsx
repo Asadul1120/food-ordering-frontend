@@ -6,15 +6,19 @@ import type { FormEvent } from "react";
 import { Search } from "lucide-react";
 import { useCategories } from "@/hooks/category.hook";
 
+import type { CategorySection } from "@/types/category.type";
+
 type Props = {
+  section: CategorySection;
   onApply: (filters: { search: string; categoryId: string }) => void;
 };
 
-export default function AdminProductFilterForm({ onApply }: Props) {
+export default function AdminProductFilterForm({ section, onApply }: Props) {
   const [search, setSearch] = useState("");
   const [categoryId, setCategoryId] = useState("");
 
-  const categoriesQuery = useCategories();
+  const categoriesQuery = useCategories(true, section);
+
   const categories = categoriesQuery.data?.data ?? [];
 
   const handleSubmit = (event: FormEvent<HTMLFormElement>) => {

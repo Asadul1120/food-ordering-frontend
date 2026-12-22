@@ -18,8 +18,11 @@ import { getErrorMessage, getFieldError } from "@/lib/utils";
 
 import type { Product } from "@/types/product.type";
 
+import type { CategorySection } from "@/types/category.type";
+
 type Props = {
   product: Product | null;
+  section: CategorySection;
   onClose: () => void;
   onSaved: () => void;
 };
@@ -41,10 +44,16 @@ function FieldError({ errors }: { errors: readonly unknown[] }) {
   );
 }
 
-export default function AdminProductForm({ product, onClose, onSaved }: Props) {
+export default function AdminProductForm({
+  product,
+  section,
+  onClose,
+  onSaved,
+}: Props) {
   const isEdit = Boolean(product);
 
-  const categoriesQuery = useCategories();
+  const categoriesQuery = useCategories(true, section);
+
   const categories = categoriesQuery.data?.data ?? [];
 
   const actions = useAdminProductActions();
@@ -93,6 +102,10 @@ export default function AdminProductForm({ product, onClose, onSaved }: Props) {
       description: product?.description ?? "",
       price: product?.price ?? "",
       preparationTime: String(product?.preparationTime ?? ""),
+
+      // Existing product status fields
+      isTodaysAvailable: product?.isTodaysAvailable ?? false,
+      isSliding: product?.isSliding ?? false,
     } as AdminProductFormValues,
 
     validators: {
@@ -113,6 +126,10 @@ export default function AdminProductForm({ product, onClose, onSaved }: Props) {
       body.append("price", value.price.trim());
       body.append("description", value.description.trim());
       body.append("preparationTime", value.preparationTime.trim());
+
+      // Product status
+      body.append("isTodaysAvailable", String(value.isTodaysAvailable));
+      body.append("isSliding", String(value.isSliding));
 
       // Backend generates slug if not provided
       if (value.slug.trim()) {

@@ -1,11 +1,6 @@
-
 "use client";
 
-import {
-  useEffect,
-  useState,
-  type ChangeEvent,
-} from "react";
+import { useEffect, useState, type ChangeEvent } from "react";
 
 import Image from "next/image";
 import { ImagePlus } from "lucide-react";
@@ -19,15 +14,14 @@ import {
   type AdminCategoryFormValues,
 } from "@/validation/admin-category.validation";
 
-import {
-  getErrorMessage,
-  getFieldError,
-} from "@/lib/utils";
+import { getErrorMessage, getFieldError } from "@/lib/utils";
 
 import type { AdminCategory } from "@/types/admin-category.type";
+import { CategorySection } from "@/types/category.type";
 
 type Props = {
   category: AdminCategory | null;
+  section: CategorySection;
   onClose: () => void;
   onSaved: () => void;
 };
@@ -35,11 +29,11 @@ type Props = {
 const inputClass =
   "h-11 w-full rounded-xl border border-[#d5ddd8] bg-white px-4 text-sm text-[#052b24] outline-none focus:border-[#08613f]";
 
-const labelClass =
-  "mb-2 block text-sm font-medium text-[#052b24]";
+const labelClass = "mb-2 block text-sm font-medium text-[#052b24]";
 
 export default function AdminCategoryForm({
   category,
+  section,
   onClose,
   onSaved,
 }: Props) {
@@ -51,8 +45,7 @@ export default function AdminCategoryForm({
   const [preview, setPreview] = useState<string | null>(null);
 
   const isSaving =
-    actions.createCategory.isPending ||
-    actions.updateCategory.isPending;
+    actions.createCategory.isPending || actions.updateCategory.isPending;
 
   // Remove temporary image URL when no longer needed
   useEffect(() => {
@@ -64,9 +57,7 @@ export default function AdminCategoryForm({
   }, [preview]);
 
   // Handle image selection
-  const handleImageChange = (
-    event: ChangeEvent<HTMLInputElement>,
-  ) => {
+  const handleImageChange = (event: ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
 
     if (!file) return;
@@ -87,12 +78,13 @@ export default function AdminCategoryForm({
     setPreview(URL.createObjectURL(file));
   };
 
-  const form = useForm({
-    defaultValues: {
-      name: category?.name ?? "",
-      slug: category?.slug ?? "",
-      description: category?.description ?? "",
-    } as AdminCategoryFormValues,
+const form = useForm({
+  defaultValues: {
+    section: category?.section ?? section,
+    name: category?.name ?? "",
+    slug: category?.slug ?? "",
+    description: category?.description ?? "",
+  } as AdminCategoryFormValues,
 
     validators: {
       onSubmit: adminCategorySchema,
@@ -102,6 +94,7 @@ export default function AdminCategoryForm({
       // Backend expects multipart/form-data for image uploads
       const body = new FormData();
 
+      body.append("section", value.section);
       body.append("name", value.name.trim());
       body.append("description", value.description.trim());
 
@@ -148,6 +141,33 @@ export default function AdminCategoryForm({
       }}
       className="space-y-5"
     >
+      {/* Category Section */}
+      <form.Field name="section">
+        {(field) => (
+          <div>
+            <label htmlFor="section" className={labelClass}>
+              Show on
+            </label>
+
+            <select
+              id="section"
+              className={inputClass}
+              value={field.state.value}
+              onChange={(event) =>
+                field.handleChange(
+                  event.target.value === "KITCHEN_STORE"
+                    ? "KITCHEN_STORE"
+                    : "MENU",
+                )
+              }
+            >
+              <option value="MENU">Food Menu</option>
+
+              <option value="KITCHEN_STORE">Kitchen Store</option>
+            </select>
+          </div>
+        )}
+      </form.Field>
       {/* Category Name */}
       <form.Field name="name">
         {(field) => (
@@ -166,9 +186,7 @@ export default function AdminCategoryForm({
               placeholder="e.g. Ready Meals"
               value={field.state.value}
               onBlur={field.handleBlur}
-              onChange={(event) =>
-                field.handleChange(event.target.value)
-              }
+              onChange={(event) => field.handleChange(event.target.value)}
               className={inputClass}
             />
 
@@ -200,16 +218,13 @@ export default function AdminCategoryForm({
               value={field.state.value}
               onBlur={field.handleBlur}
               onChange={(event) =>
-                field.handleChange(
-                  event.target.value.toLowerCase(),
-                )
+                field.handleChange(event.target.value.toLowerCase())
               }
               className={inputClass}
             />
 
             <p className="mt-1 text-xs text-[#73817b]">
-              Leave blank to generate automatically from
-              an English name.
+              Leave blank to generate automatically from an English name.
             </p>
 
             {getFieldError(field.state.meta.errors) && (
@@ -225,10 +240,7 @@ export default function AdminCategoryForm({
       <form.Field name="description">
         {(field) => (
           <div>
-            <label
-              htmlFor="category-description"
-              className={labelClass}
-            >
+            <label htmlFor="category-description" className={labelClass}>
               Description
               <span className="ml-2 text-xs font-normal text-[#73817b]">
                 (optional)
@@ -243,9 +255,7 @@ export default function AdminCategoryForm({
               placeholder="Write a short category description..."
               value={field.state.value}
               onBlur={field.handleBlur}
-              onChange={(event) =>
-                field.handleChange(event.target.value)
-              }
+              onChange={(event) => field.handleChange(event.target.value)}
               className="w-full resize-y rounded-xl border border-[#d5ddd8] bg-white px-4 py-3 text-sm text-[#052b24] outline-none focus:border-[#08613f]"
             />
 
@@ -280,10 +290,7 @@ export default function AdminCategoryForm({
                 className="object-cover"
               />
             ) : (
-              <ImagePlus
-                size={30}
-                className="text-[#08613f]"
-              />
+              <ImagePlus size={30} className="text-[#08613f]" />
             )}
           </div>
 

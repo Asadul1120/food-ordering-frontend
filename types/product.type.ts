@@ -1,3 +1,5 @@
+import type { CategorySection } from "./category.type";
+
 export interface Product {
   id: string;
   categoryId: string;
@@ -13,6 +15,7 @@ export interface Product {
   preparationTime: number | null;
 
   category: {
+    section?: CategorySection;
     id: string;
     name: string;
     slug: string;
@@ -20,8 +23,10 @@ export interface Product {
 }
 
 export interface ProductQuery {
+  section?: CategorySection;
   page: number;
   limit: number;
+  search?: string;
   categoryId?: string;
   isTodaysAvailable?: boolean;
   minPrice?: number;
@@ -42,14 +47,3 @@ export interface ProductList {
 }
 
 export type PriceFilters = Pick<ProductQuery, "minPrice" | "maxPrice">;
-
-export interface ProductQuery {
-  page: number;
-  limit: number;
-  search?: string;
-  categoryId?: string;
-  minPrice?: number;
-  maxPrice?: number;
-  sortBy: "createdAt" | "price" | "name";
-  sortOrder: "asc" | "desc";
-}

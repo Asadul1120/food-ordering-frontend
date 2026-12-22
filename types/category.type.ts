@@ -1,4 +1,7 @@
+export type CategorySection = "MENU" | "KITCHEN_STORE";
+
 export interface Category {
+  section: CategorySection;
   id: string;
   name: string;
   slug: string;

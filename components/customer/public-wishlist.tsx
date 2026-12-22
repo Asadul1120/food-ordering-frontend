@@ -1,3 +1,4 @@
+
 "use client";
 
 import Link from "next/link";
@@ -11,17 +12,27 @@ export default function PublicWishlist() {
 
   const user = userQuery.data?.data;
 
-  // Check guest user
+  // Get authentication error
   const error = userQuery.error as {
+    status?: number;
     statusCode?: number;
     data?: {
       message?: string;
     };
   } | null;
 
+  // Get error status and message
+  const statusCode = error?.status ?? error?.statusCode;
+
+  const errorMessage = error?.data?.message;
+
+  // Check guest user
   const isGuest =
-    error?.statusCode === 400 &&
-    error.data?.message === "Access token not found.";
+    (statusCode === 401 || statusCode === 400) &&
+    (
+      errorMessage === "Access token not found." ||
+      errorMessage === "Refresh token not found"
+    );
 
   // Loading state
   if (userQuery.isPending) {
@@ -32,7 +43,9 @@ export default function PublicWishlist() {
           className="mx-auto mb-3 animate-spin text-[#08613f]"
         />
 
-        <p className="text-sm text-[#73817b]">Loading wishlist...</p>
+        <p className="text-sm text-[#73817b]">
+          Loading wishlist...
+        </p>
       </div>
     );
   }
@@ -41,7 +54,9 @@ export default function PublicWishlist() {
   if (userQuery.isError && !isGuest) {
     return (
       <div className="rounded-2xl bg-white p-6 text-center">
-        <p className="text-sm text-red-500">Unable to check your account.</p>
+        <p className="text-sm text-red-500">
+          Unable to check your account.
+        </p>
 
         <div className="mt-4 flex justify-center gap-3">
           <Link
@@ -64,7 +79,11 @@ export default function PublicWishlist() {
   }
 
   // Only customer can create wishlist
-  if (!userQuery.isError && user && user.role !== "CUSTOMER") {
+  if (
+    !userQuery.isError &&
+    user &&
+    user.role !== "CUSTOMER"
+  ) {
     return (
       <p className="rounded-xl bg-white p-6 text-center">
         Only customers can submit food requests.
@@ -72,6 +91,7 @@ export default function PublicWishlist() {
     );
   }
 
+  // Get registered customer or guest
   const customer = isGuest ? undefined : user;
 
   return (
@@ -82,22 +102,26 @@ export default function PublicWishlist() {
           <Heart size={26} />
         </div>
 
-        <h1 className="text-3xl font-bold">Your Food Wishlist</h1>
+        <h1 className="text-3xl font-bold">
+          Your Food Wishlist
+        </h1>
 
         <p className="mt-3 text-sm leading-6 text-[#73817b]">
-          Can't find the food you are looking for? Tell us what you would like
-          to eat and we will review your request.
+          Can't find the food you are looking for? Tell us what
+          you would like to eat and we will review your request.
         </p>
       </div>
 
       {/* Guest Customer Message */}
       {!customer && (
         <div className="rounded-xl border border-[#d5e8dd] bg-[#edf7f1] p-4">
-          <p className="text-sm font-semibold">Already have an account?</p>
+          <p className="text-sm font-semibold">
+            Already have an account?
+          </p>
 
           <p className="mt-1 text-xs leading-5 text-[#66716d]">
-            Sign in to submit your wishlist without entering your personal
-            information again.
+            Sign in to submit your wishlist without entering
+            your personal information again.
           </p>
 
           <Link
@@ -116,7 +140,9 @@ export default function PublicWishlist() {
       {/* Registered Customer Message */}
       {customer && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-[#edf7f1] p-4">
-          <p className="text-sm font-medium">Welcome, {customer.name}</p>
+          <p className="text-sm font-medium">
+            Welcome, {customer.name}
+          </p>
 
           <Link
             href="/customer/wishlist"

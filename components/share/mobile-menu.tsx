@@ -221,7 +221,14 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
             <span className="flex-1">Today's Available</span>
             <ChevronRight size={23} />
           </Link>
-
+          <Link
+            href="/kitchen-store"
+            onClick={onClose}
+            className="mt-3 flex items-center justify-between rounded-2xl bg-white p-5 font-semibold text-[#08613f]"
+          >
+            Kitchen Store
+            <ChevronRight size={20} />
+          </Link>
           <section className="mt-6">
             <h2 className="mb-3 px-1 text-[13px] font-semibold tracking-[1.5px] text-[#6d756f]">
               CATEGORIES

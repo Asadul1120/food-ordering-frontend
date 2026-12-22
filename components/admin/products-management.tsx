@@ -12,6 +12,8 @@ import {
   X,
   CalendarCheck,
   Images,
+  ShoppingBasket,
+  Utensils,
 } from "lucide-react";
 
 import { toast } from "sonner";
@@ -26,11 +28,12 @@ import {
 
 import { formatAdminMoney } from "@/lib/admin";
 import { getErrorMessage } from "@/lib/utils";
-
+import type { CategorySection } from "@/types/category.type";
 import type { Product } from "@/types/product.type";
 import type { AdminProductQuery } from "@/types/admin-product.type";
 
 const defaultFilters: AdminProductQuery = {
+  section: "MENU",
   page: 1,
   limit: 10,
   sortBy: "createdAt",
@@ -38,6 +41,8 @@ const defaultFilters: AdminProductQuery = {
 };
 
 export default function ProductsManagement() {
+  const [activeSection, setActiveSection] = useState<CategorySection>("MENU");
+
   const [filters, setFilters] = useState<AdminProductQuery>(defaultFilters);
 
   const [formOpen, setFormOpen] = useState(false);
@@ -68,6 +73,16 @@ export default function ProductsManagement() {
     };
   }, [formOpen]);
 
+  // Change Product Section
+  const handleSectionChange = (section: CategorySection) => {
+    setActiveSection(section);
+
+    setFilters({
+      ...defaultFilters,
+      section,
+    });
+  };
+
   // Open Create Form
   const handleCreate = () => {
     setEditingProduct(null);
@@ -86,11 +101,12 @@ export default function ProductsManagement() {
     setEditingProduct(null);
   };
 
-  // After create or edit
   const handleSaved = () => {
-    if (!editingProduct) {
-      setFilters(defaultFilters);
-    }
+    setFilters({
+      ...defaultFilters,
+      section: activeSection,
+      page: 1,
+    });
 
     handleCloseForm();
   };
@@ -199,15 +215,79 @@ export default function ProductsManagement() {
 
   return (
     <>
+      {/* Product Section Tabs */}
+
+      <div className="mb-5 grid grid-cols-2 gap-3">
+        {/* Food Menu */}
+
+        <button
+          type="button"
+          onClick={() => handleSectionChange("MENU")}
+          aria-pressed={activeSection === "MENU"}
+          className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${
+            activeSection === "MENU"
+              ? "border-[#08613f] bg-[#edf7f1] shadow-sm"
+              : "border-[#e9eee9] bg-white hover:bg-[#f8faf7]"
+          }`}
+        >
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#08613f] text-white">
+            <Utensils size={21} />
+          </span>
+
+          <span>
+            <span className="block text-sm font-bold text-[#052b24]">
+              Food Menu
+            </span>
+
+            <span className="mt-1 block text-xs text-[#73817b]">
+              Restaurant products
+            </span>
+          </span>
+        </button>
+
+        {/* Kitchen Store */}
+
+        <button
+          type="button"
+          onClick={() => handleSectionChange("KITCHEN_STORE")}
+          aria-pressed={activeSection === "KITCHEN_STORE"}
+          className={`flex items-center gap-3 rounded-2xl border p-4 text-left transition ${
+            activeSection === "KITCHEN_STORE"
+              ? "border-[#80642c] bg-[#f7f4e9] shadow-sm"
+              : "border-[#e9eee9] bg-white hover:bg-[#f8faf7]"
+          }`}
+        >
+          <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#80642c] text-white">
+            <ShoppingBasket size={21} />
+          </span>
+
+          <span>
+            <span className="block text-sm font-bold text-[#052b24]">
+              Kitchen Store
+            </span>
+
+            <span className="mt-1 block text-xs text-[#73817b]">
+              Kitchen store products
+            </span>
+          </span>
+        </button>
+      </div>
+
       <section className="overflow-hidden rounded-[22px] border border-[#e9eee9] bg-white shadow-sm">
         {/* Table Header */}
         <div className="border-b border-[#edf0ec] p-5 sm:p-6">
           <div className="flex flex-wrap items-center justify-between gap-4">
             <div>
-              <h2 className="text-xl font-bold">All Products</h2>
+              <h2 className="text-xl font-bold">
+                {activeSection === "MENU"
+                  ? "Food Menu Products"
+                  : "Kitchen Store Products"}
+              </h2>
 
               <p className="mt-1 text-xs text-[#73817b]">
-                Manage your restaurant menu and availability
+                {activeSection === "MENU"
+                  ? "Manage your restaurant menu products"
+                  : "Manage your kitchen store products"}
               </p>
             </div>
 
@@ -241,9 +321,11 @@ export default function ProductsManagement() {
           {/* Search and Filters */}
           <div className="mt-5">
             <AdminProductFilterForm
+              section={activeSection}
               onApply={({ search, categoryId }) => {
                 setFilters({
                   ...defaultFilters,
+                  section: activeSection,
                   search: search || undefined,
                   categoryId: categoryId || undefined,
                 });
@@ -541,8 +623,9 @@ export default function ProductsManagement() {
 
             {/* Product Form */}
             <AdminProductForm
-              key={editingProduct?.id ?? "new"}
+              key={`${activeSection}-${editingProduct?.id ?? "new"}`}
               product={editingProduct}
+              section={activeSection}
               onClose={handleCloseForm}
               onSaved={handleSaved}
             />

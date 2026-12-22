@@ -1,5 +1,8 @@
 
+import type { CategorySection } from "./category.type";
+
 export interface AdminProductQuery {
+  section: CategorySection;
   page: number;
   limit: number;
   search?: string;
