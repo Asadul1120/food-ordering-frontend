@@ -18,9 +18,9 @@ export default function Logo() {
         <Image
           src={setting.logoUrl}
           alt={name}
-          width={200}
-          height={58}
-          className="h-[58px] w-auto max-w-[200px]  object-contain"
+          width={250}
+          height={65}
+          className="h-[65px] w-auto max-w-[250px]  object-contain"
         />
       ) : (
         <span className="font-serif text-2xl font-bold text-white">{name}</span>

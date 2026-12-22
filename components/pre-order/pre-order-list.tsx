@@ -24,21 +24,20 @@ export default function PreOrderList() {
   return (
     <div className="min-h-screen bg-[#faf7f0] px-4  py-10 sm:py-14">
       <div className="mx-auto max-w-[1100px]">
-         
         {/* Page Heading */}
         <div className="mb-9 text-center pt-[60px] md:pt-0">
           <div className="inline-flex items-center gap-2 rounded-full bg-[#e9f1e9] px-4 py-2 text-xs font-semibold text-[#08613f]">
             <CalendarDays size={15} />
-            SPECIAL FOOD EVENTS
+            SPECIAL EVENTS
           </div>
 
           <h1 className="mt-4 text-3xl font-bold tracking-tight text-[#052b24] sm:text-4xl">
-            Pre-order Feast Events
+            Pre-Order & Special Offers
           </h1>
 
           <p className="mx-auto mt-3 max-w-[600px] text-sm leading-6 text-[#73817b]">
-            Reserve your favourite special meals in advance. Limited portions
-            are available for each event.
+            Reserve your favourites in advance and enjoy our special selections.
+            Limited quantities are available, so place your order early
           </p>
         </div>
 

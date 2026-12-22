@@ -59,17 +59,17 @@ export default function PreOrderFeastEvents() {
         <div className="mb-9 flex flex-col justify-between gap-5 sm:flex-row sm:items-end">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-[#cfe3d7] bg-[#e8f4ed] px-4 py-2 text-[11px] font-bold uppercase tracking-[1.5px] text-[#075b3d]">
-              Special Food Events
+              SPECIAL EVENTS
             </div>
 
             <h2 className="mt-4 text-3xl font-extrabold tracking-tight text-[#03291c] sm:text-4xl">
-              Pre-order Feast <span className="text-[#08613f]">Events</span>
+              Pre-Order Event
             </h2>
 
             <p className="mt-3 max-w-[580px] text-sm leading-7 text-[#64756d]">
-              Make every occasion memorable with our specially prepared feast
-              boxes. Book your favourite food in advance and celebrate with Side
-              Kitchen.
+              Make every occasion memorable with our exclusive offers. Book your
+              favourites in advance and enjoy quality food and great deals with
+              Side Kitchen.
             </p>
           </div>
 
@@ -355,16 +355,16 @@ export default function PreOrderFeastEvents() {
               </h3>
 
               <p className="mt-2 max-w-lg text-sm leading-6 text-white/75">
-                Explore our special feast options and reserve your favourite
-                food before the booking deadline.
+                Reach out to us for advance orders, special selections and event
+                enquiries. We'd love to help make your occasion memorable!
               </p>
             </div>
 
             <Link
-              href="/pre-orders"
+              href="/contact"
               className="inline-flex h-12 shrink-0 items-center gap-2 rounded-full bg-[#ffcc00] px-7 text-sm font-bold text-[#03291c] transition hover:bg-[#ffdb3d]"
             >
-              Explore All Events
+              Get in Touch
               <ArrowRight size={17} />
             </Link>
           </div>

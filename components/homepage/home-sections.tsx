@@ -2,7 +2,19 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, Bike, ChefHat, Cloud, CloudBackup, CloudBackupIcon, CloudCog, ConciergeBell, CreditCard, LucideCloudDrizzle, UtensilsCrossed } from "lucide-react";
+import {
+  ArrowRight,
+  Bike,
+  ChefHat,
+  Cloud,
+  CloudBackup,
+  CloudBackupIcon,
+  CloudCog,
+  ConciergeBell,
+  CreditCard,
+  LucideCloudDrizzle,
+  UtensilsCrossed,
+} from "lucide-react";
 import { toast } from "sonner";
 
 import { useCart } from "@/hooks/cart.hook";
@@ -14,6 +26,7 @@ import { weekdays } from "@/lib/restaurant-hours";
 import { getErrorMessage } from "@/lib/utils";
 import type { Product } from "@/types/product.type";
 import type { RestaurantHour } from "@/types/restaurant-setting.type";
+import OrderTicketRail from "./order-ticket-rail";
 
 const steps = [
   {
@@ -327,6 +340,8 @@ const HomeSections = () => {
           )}
         </div>
       </section>
+
+      <OrderTicketRail />
 
       {/* How It Works */}
       <section className="bg-[#faf7f0] px-5 py-14">

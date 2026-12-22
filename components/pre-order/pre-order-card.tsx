@@ -83,7 +83,7 @@ export default function PreOrderCard({
           {/* Cooking Date */}
           <div className="absolute bottom-4 left-4 rounded-2xl bg-[#f6eddd] px-5 py-3 shadow-md">
             <p className="text-[10px] font-semibold uppercase tracking-[2px] text-[#a45a40]">
-              Cooking On
+             Delivery On
             </p>
 
             <p className="mt-1 text-xl font-bold text-[#17271d]">
