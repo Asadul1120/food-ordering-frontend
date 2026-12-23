@@ -12,13 +12,15 @@ import {
   LogOut,
   MessageSquare,
   ShoppingCart,
-  Smartphone,
   Truck,
   User,
   LayoutDashboard,
   Utensils,
   X,
   CalendarDays,
+  CalendarClock,
+  CookingPot,
+  ShoppingBasket,
 } from "lucide-react";
 
 import { toast } from "sonner";
@@ -114,13 +116,6 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
             <Logo />
 
             <div className="flex items-center gap-2">
-              {/* <button
-                type="button"
-                className="flex h-10 items-center justify-center rounded-full bg-[#1b352b] px-4 text-[14px] font-semibold"
-              >
-                বাংলা
-              </button> */}
-
               <button
                 ref={closeButtonRef}
                 type="button"
@@ -217,17 +212,20 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
             onClick={onClose}
             className="mt-3 flex min-h-[66px] items-center gap-3 rounded-[18px] bg-[#08613f] px-5 text-[19px] font-semibold text-white shadow-sm"
           >
-            <Utensils size={24} />
+            <CookingPot size={24} />
             <span className="flex-1">Today's Available</span>
             <ChevronRight size={23} />
           </Link>
+
+          {/* Kitchen Store */}
           <Link
             href="/kitchen-store"
             onClick={onClose}
-            className="mt-3 flex items-center justify-between rounded-2xl bg-white p-5 font-semibold text-[#08613f]"
+            className="mt-3 flex min-h-[66px] items-center gap-3 rounded-[18px] bg-[#08613f] px-5 text-[19px] font-semibold text-white shadow-sm"
           >
-            Kitchen Store
-            <ChevronRight size={20} />
+            <ShoppingBasket size={24} />
+            <span className="flex-1">Kitchen Store</span>
+            <ChevronRight size={23} />
           </Link>
           <section className="mt-6">
             <h2 className="mb-3 px-1 text-[13px] font-semibold tracking-[1.5px] text-[#6d756f]">
@@ -348,6 +346,15 @@ export default function MobileMenu({ onClose }: MobileMenuProps) {
               >
                 <ShoppingCart size={21} className="shrink-0 text-[#08613f]" />
                 <span className="text-[14px] font-medium">Your cart</span>
+              </Link>
+
+              <Link
+                href="/scheduled-order"
+                onClick={onClose}
+                className="flex min-h-[55px] items-center gap-2 rounded-[18px] border border-[#edf0ec] bg-white px-3 shadow-sm"
+              >
+                <CalendarClock size={21} className="shrink-0 text-[#08613f]" />
+                <span className="text-[14px] font-medium">Scheduled order</span>
               </Link>
             </div>
           </section>

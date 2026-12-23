@@ -212,7 +212,7 @@ export default function KitchenStorePage() {
       {/* Category Navigation */}
       <FoodCategoryNav />
 
-      <div className="mx-auto max-w-[1248px] px-4 pb-28 pt-5 sm:pt-8">
+      <div className="mx-auto max-w-[1248px] px-4 pb-28 pt-22 sm:pt-8">
         {/* Page Header */}
         <div className="relative overflow-hidden rounded-[22px] border border-[#dce8df] bg-gradient-to-r from-[#e8f2e7] to-[#f5f7ed] px-5 py-6 sm:px-8 sm:py-8">
           {/* Decorative Background */}

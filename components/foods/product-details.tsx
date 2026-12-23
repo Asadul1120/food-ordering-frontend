@@ -35,6 +35,7 @@ function RelatedProducts({ product }: { product: Product }) {
   const { addToCart } = useCart();
 
   const relatedQuery = useProducts({
+    section: product.category.section ?? "MENU",
     page: 1,
     limit: 20,
     categoryId: product.categoryId,
@@ -282,7 +283,11 @@ export default function ProductDetails({ id }: { id: string }) {
               <span className="px-2">/</span>
 
               <Link
-                href={`/foods?categoryId=${product.categoryId}`}
+                href={
+                  product.category.section === "KITCHEN_STORE"
+                    ? `/kitchen-store#category-${product.categoryId}`
+                    : `/foods?categoryId=${product.categoryId}`
+                }
                 className="hover:text-[#08613f]"
               >
                 {product.category.name}

@@ -1,4 +1,3 @@
-
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
@@ -8,8 +7,7 @@ const orderOptions = [
     code: "RM",
     title: "Ready Meals",
     subtitle: "Pick from what is cooking this week.",
-    description:
-      "Order available dishes for delivery on their scheduled slot.",
+    description: "Order available dishes for delivery on their scheduled slot.",
     action: "Browse the menu",
     href: "/foods",
     rotation: "-rotate-2",
@@ -30,10 +28,9 @@ const orderOptions = [
     code: "SC",
     title: "Scheduled Order",
     subtitle: "Dinner on Friday at 7:30. Done.",
-    description:
-      "Choose a date and time and we cook it fresh for that moment.",
+    description: "Choose a date and time and we cook it fresh for that moment.",
     action: "Pick a date",
-    href: "/foods",
+    href: "/scheduled-order",
     rotation: "-rotate-1",
   },
   {
@@ -41,8 +38,7 @@ const orderOptions = [
     code: "WL",
     title: "Food Wishlist",
     subtitle: "Tell us what you are craving.",
-    description:
-      "Your wishes shape the dishes we add to future menus.",
+    description: "Your wishes shape the dishes we add to future menus.",
     action: "Add a wish",
     href: "/wishlist",
     rotation: "rotate-2",
@@ -52,8 +48,7 @@ const orderOptions = [
     code: "PE",
     title: "Pre-Order Events",
     subtitle: "Limited feasts, reserved ahead.",
-    description:
-      "Reserve your portion before the preparation date closes.",
+    description: "Reserve your portion before the preparation date closes.",
     action: "See events",
     href: "/pre-orders",
     rotation: "-rotate-2",
@@ -90,22 +85,19 @@ const OrderTicketRail = () => {
           >
             Every order starts as
             <br className="hidden lg:block" />{" "}
-            <span className="text-[#08613f]">
-              a ticket on our rail.
-            </span>
+            <span className="text-[#08613f]">a ticket on our rail.</span>
           </h2>
         </div>
 
         <p className="max-w-[500px] text-[14px] font-normal leading-7 text-gray-700 md:text-[15px]">
-          Whatever you choose, it lands on the same rail in our kitchen.
-          A real person picks it up, talks it through with you, and cooks
-          it once everything is confirmed.
+          Whatever you choose, it lands on the same rail in our kitchen. A real
+          person picks it up, talks it through with you, and cooks it once
+          everything is confirmed.
         </p>
       </div>
 
       {/* Ticket Rail Section */}
       <div className="relative mx-auto mt-10 max-w-[1536px] px-4 md:mt-14 md:px-8">
-
         {/* Metallic Horizontal Rail */}
         <div
           aria-hidden="true"
@@ -114,12 +106,8 @@ const OrderTicketRail = () => {
 
         {/* Order Tickets */}
         <div className="mx-auto grid max-w-[1248px] grid-cols-2 items-start gap-x-4 gap-y-10 px-1 pb-5 pt-3 sm:gap-x-6 md:grid-cols-3 lg:grid-cols-6 lg:gap-x-5">
-
           {orderOptions.map((option) => (
-            <div
-              key={option.code}
-              className="group relative min-w-0"
-            >
+            <div key={option.code} className="group relative min-w-0">
               {/* Metal Clip */}
               <div
                 aria-hidden="true"
@@ -130,8 +118,7 @@ const OrderTicketRail = () => {
               <div
                 className={`origin-top transition-transform duration-300 motion-safe:group-hover:translate-y-1 motion-safe:group-hover:rotate-0 ${option.rotation}`}
                 style={{
-                  filter:
-                    "drop-shadow(0px 16px 13px rgba(3, 41, 28, 0.12))",
+                  filter: "drop-shadow(0px 16px 13px rgba(3, 41, 28, 0.12))",
                 }}
               >
                 {/* Top Serrated Paper Edge */}
@@ -148,7 +135,6 @@ const OrderTicketRail = () => {
 
                 {/* Ticket Content */}
                 <article className="relative bg-white px-4 pb-5 pt-7 sm:px-5 lg:px-[17px]">
-
                   {/* Ticket Number and Code */}
                   <div className="mb-6 flex items-center justify-between gap-2">
                     <span className="font-mono text-[10px] font-normal uppercase tracking-[0.16em] text-[#75837b]">

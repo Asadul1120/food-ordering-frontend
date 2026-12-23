@@ -311,6 +311,11 @@ const Footer = () => {
                 Wishlist
               </Link>
             </li>
+            <li>
+              <Link href="/scheduled-order" className={footerLinkClass}>
+                Scheduled order
+              </Link>
+            </li>
           </ul>
         </div>
       </div>
