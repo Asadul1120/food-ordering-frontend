@@ -223,7 +223,7 @@ export default function ProductDetails({ id }: { id: string }) {
       {/* MAIN CONTENT */}
       {/* ==================================== */}
 
-      <main className="mx-auto max-w-[1100px] px-4 pb-28 pt-7 sm:px-5 sm:pt-8">
+      <main className="mx-auto max-w-[1100px] px-4 pb-28 pt-25 sm:px-5 sm:pt-8">
         {/* ================================== */}
         {/* LOADING STATE */}
         {/* ================================== */}
@@ -449,11 +449,11 @@ export default function ProductDetails({ id }: { id: string }) {
 
                     <div>
                       <p className="text-[14px] font-semibold">
-                        Delivery in Savar
+                        Delivery in Mohummadpur
                       </p>
 
                       <p className="mt-1 text-[13px] text-[#73817b]">
-                        Every day 3 PM–11 PM · pre-order anytime
+                        Every day 10 AM–10 PM · pre-order anytime
                       </p>
                     </div>
                   </div>
@@ -469,7 +469,7 @@ export default function ProductDetails({ id }: { id: string }) {
                       <p className="text-[14px] font-semibold">Pay your way</p>
 
                       <p className="mt-1 text-[13px] text-[#73817b]">
-                        bKash, Nagad, card or Cash on Delivery
+                        bKash or Cash on Delivery
                       </p>
                     </div>
                   </div>

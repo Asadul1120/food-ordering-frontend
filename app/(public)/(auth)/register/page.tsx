@@ -18,7 +18,7 @@ export default function RegisterPage() {
   const name = setting?.name ?? "";
 
   return (
-    <main className="flex min-h-screen items-center justify-center bg-[#faf7f0] p-4 sm:p-6">
+    <main className="flex min-h-screen items-center justify-center bg-[#faf7f0]   pt-22 sm:p-6">
       <div className="grid w-full max-w-[896px] overflow-hidden rounded-[24px] bg-white shadow-[0_18px_35px_rgba(10,55,35,0.14)] md:min-h-[658px] md:grid-cols-2">
         {/* LEFT SIDE */}
         <section className="flex flex-col justify-between bg-[linear-gradient(145deg,#032719_0%,#07583b_100%)] px-8 py-9 text-white sm:px-10 md:min-h-[658px]">

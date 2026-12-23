@@ -192,7 +192,7 @@ export default function PreOrderFeastEvents() {
 
                           <div>
                             <p className="text-[9px] font-semibold uppercase tracking-wider text-[#75837b]">
-                              Cooking Date
+                              Delivery on
                             </p>
 
                             <p className="text-xs font-bold text-[#03291c]">
