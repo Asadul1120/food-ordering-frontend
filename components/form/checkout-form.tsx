@@ -654,7 +654,7 @@ export default function CheckoutForm() {
                       type="text"
                       autoComplete="address-level2"
                       required
-                      placeholder="e.g. Savar"
+                      placeholder="e.g. Dhaka"
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(event) =>
@@ -684,7 +684,7 @@ export default function CheckoutForm() {
                       name={field.name}
                       type="text"
                       autoComplete="postal-code"
-                      placeholder="e.g. 1340"
+                      placeholder="e.g. 1209"
                       value={field.state.value}
                       onBlur={field.handleBlur}
                       onChange={(event) =>

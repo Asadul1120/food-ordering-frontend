@@ -3,6 +3,7 @@ import Link from "next/link";
 import LoginForm from "@/components/form/login-form";
 import { useRestaurantSetting } from "@/hooks/restaurant-setting.hook";
 import Image from "next/image";
+import GuestGuard from "@/components/auth/guest-guard";
 
 export default function LoginPage() {
   const setting = useRestaurantSetting().data?.data;
@@ -64,7 +65,13 @@ export default function LoginPage() {
           </div>
 
           {/* Login Form */}
-          <LoginForm />
+          {/* <GuestGuard>
+            <LoginForm />
+          </GuestGuard> */}
+
+          <GuestGuard>
+            <LoginForm />
+          </GuestGuard>
 
           {/* Bottom Links */}
           <div className="mt-[21px] flex items-center justify-between gap-3">

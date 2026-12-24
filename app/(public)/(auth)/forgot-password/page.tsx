@@ -3,7 +3,7 @@
 import Image from "next/image";
 
 import { useRestaurantSetting } from "@/hooks/restaurant-setting.hook";
-
+import GuestGuard from "@/components/auth/guest-guard";
 import ForgotPasswordForm from "@/components/form/forgot-password-form";
 
 export default function ForgotPasswordPage() {
@@ -55,7 +55,9 @@ export default function ForgotPasswordPage() {
 
         {/* RIGHT SIDE */}
         <section className="flex flex-col justify-center bg-white px-8 py-10 sm:px-10 md:px-10">
-          <ForgotPasswordForm />
+          <GuestGuard>
+            <ForgotPasswordForm />
+          </GuestGuard>
         </section>
       </div>
     </main>

@@ -313,7 +313,7 @@ const Footer = () => {
             </li>
             <li>
               <Link href="/scheduled-order" className={footerLinkClass}>
-                Scheduled order
+                Scheduled Order
               </Link>
             </li>
           </ul>

@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRestaurantSetting } from "@/hooks/restaurant-setting.hook";
 import Image from "next/image";
-
+import GuestGuard from "@/components/auth/guest-guard";
 import { Check } from "lucide-react";
 import RegisterForm from "@/components/form/register-form";
 
@@ -12,6 +12,9 @@ const benefits = [
   "Save addresses for faster checkout",
   "Reorder your favorites in a tap",
 ];
+
+
+
 
 export default function RegisterPage() {
   const setting = useRestaurantSetting().data?.data;
@@ -83,7 +86,9 @@ export default function RegisterPage() {
           </div>
 
           {/* Registration Form */}
-          <RegisterForm />
+          <GuestGuard>
+            <RegisterForm />
+          </GuestGuard>
 
           {/* Login Link */}
           <p className="mt-[21px] text-[13px] text-gray-700">

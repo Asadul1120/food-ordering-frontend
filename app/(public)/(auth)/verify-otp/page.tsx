@@ -7,6 +7,7 @@ import { ShieldCheck, LoaderCircle } from "lucide-react";
 import VerifyOtpForm from "@/components/form/verify-otp-form";
 import { useRestaurantSetting } from "@/hooks/restaurant-setting.hook";
 import Image from "next/image";
+import GuestGuard from "@/components/auth/guest-guard";
 
 function VerifyOtpPageContent() {
   const setting = useRestaurantSetting().data?.data;
@@ -110,7 +111,9 @@ function VerifyOtpLoading() {
 export default function VerifyOtpPage() {
   return (
     <Suspense fallback={<VerifyOtpLoading />}>
-      <VerifyOtpPageContent />
+      <GuestGuard>
+        <VerifyOtpPageContent />
+      </GuestGuard>
     </Suspense>
   );
 }
