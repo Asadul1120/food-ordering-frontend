@@ -53,7 +53,7 @@ export default function CheckoutPage() {
       {/* Main Checkout Content */}
       <main className="mx-auto max-w-[1248px] px-4 pb-20 pt-8">
         {/* Closed / Pre-order Notice */}
-        <div className="flex min-h-[64px] items-center gap-3 rounded-[13px] border border-[#ffdc80] bg-[#fff3d0] px-4 py-3 text-[13px] leading-5 text-[#27342e]">
+        {/* <div className="flex min-h-[64px] items-center gap-3 rounded-[13px] border border-[#ffdc80] bg-[#fff3d0] px-4 py-3 text-[13px] leading-5 text-[#27342e]">
           <span aria-hidden="true" className="shrink-0 text-[20px]">
             🌙
           </span>
@@ -63,7 +63,7 @@ export default function CheckoutPage() {
             You can still order — it will be a <strong>pre-order</strong> and
             we'll start cooking at <strong>3 PM tomorrow.</strong>
           </p>
-        </div>
+        </div> */}
 
         {/* Delivery Form + Payment + Summary */}
         <div className="mt-6">

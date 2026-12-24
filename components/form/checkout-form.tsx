@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useForm } from "@tanstack/react-form";
 import { toast } from "sonner";
-
 import { useCart } from "@/hooks/cart.hook";
 import { useCreateOrder, useInitiatePayment } from "@/hooks/order.hook";
 import { useValidateCoupon } from "@/hooks/coupon.hook";
@@ -905,10 +904,10 @@ export default function CheckoutForm() {
           </span>
         </div>
 
-        {/* Pre-order Notice */}
+        {/* Pre-order Notice
         <div className="mt-4 rounded-full bg-[#fff7dc] px-3 py-2 text-center text-[11px] font-medium text-[#052b24]">
-          Pre-order · we start cooking at 3PM tomorrow
-        </div>
+          Pre-order · we start cooking at 10AM tomorrow
+        </div> */}
 
         {/* Place Order Button */}
         <form.Subscribe selector={(state) => state.values.paymentMethod}>
@@ -922,7 +921,7 @@ export default function CheckoutForm() {
                 ? "Processing..."
                 : paymentMethod === "BKASH"
                   ? "Continue to bKash"
-                  : "Place Pre-order"}
+                  : "Place Order"}
             </button>
           )}
         </form.Subscribe>
